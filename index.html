@@ -502,8 +502,8 @@
   /* ══ Carrusel 3D · sección #casos ══ */
   #casos{ overflow:hidden; }
   #casos #scene-wrapper{
-    width:100%; max-width:var(--maxw); height:580px; margin:0 auto;
-    position:relative; perspective:1400px; z-index:5; cursor:grab;
+    width:100%; max-width:var(--maxw); height:600px; margin:0 auto;
+    position:relative; perspective:1700px; z-index:5; cursor:grab;
   }
   #casos #scene{
     width:100%; height:100%; position:relative;
@@ -593,6 +593,9 @@
   #casos .card-constructor{ --acc:var(--coral);  --acc-rgb:255,107,74; }
   #casos .card-farma{       --acc:var(--cyan);   --acc-rgb:74,217,232; }
   #casos .card-bar{         --acc:var(--violet); --acc-rgb:139,92,246; }
+  #casos .card-juria{       --acc:var(--coral);  --acc-rgb:255,107,74; }
+  #casos .card-comercio{    --acc:var(--cyan);   --acc-rgb:74,217,232; }
+  #casos .card-fisco-es{    --acc:var(--violet); --acc-rgb:139,92,246; }
 
   /* ── Controles del carrusel ── */
   #casos .carousel-controls{
@@ -699,7 +702,7 @@
       <div class="section-head reveal">
         <p class="eyebrow mono">Casos con nombre propio</p>
         <h2>No solo hacemos webs.<br>Construimos <span class="gradient-text">SaaS</span>.</h2>
-        <p>Seis productos SaaS de inteligencia artificial que diseñamos, desarrollamos y pusimos en producción de punta a punta para rubros argentinos — mismo estudio, mismo equipo, cero intermediarios.</p>
+        <p>Nueve productos SaaS de inteligencia artificial que diseñamos, desarrollamos y pusimos en producción de punta a punta para rubros de Argentina y España — mismo estudio, mismo equipo, cero intermediarios.</p>
       </div>
     </div>
 
@@ -799,6 +802,51 @@
           </ul>
           <a href="https://labstudiopna.github.io/BarIA/" target="_blank" rel="noopener" class="cta">Ver el producto →</a>
         </div>
+
+        <!-- ═══ Card 7: JurIA ═══ -->
+        <div class="saas-card card-juria" data-index="6">
+          <span class="meta-badge"><span class="live-dot" aria-hidden="true"></span>En producción</span>
+          <div class="icon-wrap"><img src="https://labstudiopna.github.io/JurIA/icon.svg" alt="JurIA" loading="lazy"></div>
+          <h3>JurIA</h3>
+          <div class="subtitle">Asistente jurídico con IA</div>
+          <p class="desc">Calcula intereses, plazos procesales y analiza demandas y contratos al instante.</p>
+          <ul class="features">
+            <li>Plazos procesales con feriados y plazo de gracia</li>
+            <li>Liquidación de intereses (BNA, BCRA, CER, UVA)</li>
+            <li>Analizador de escritos PDF y modelos jurídicos</li>
+          </ul>
+          <a href="https://labstudiopna.github.io/JurIA/" target="_blank" rel="noopener" class="cta">Ver el producto →</a>
+        </div>
+
+        <!-- ═══ Card 8: ComercioIA ═══ -->
+        <div class="saas-card card-comercio" data-index="7">
+          <span class="meta-badge"><span class="live-dot" aria-hidden="true"></span>En producción</span>
+          <div class="icon-wrap"><img src="https://labstudiopna.github.io/ComercioIA/icon.svg" alt="ComercioIA" loading="lazy"></div>
+          <h3>ComercioIA</h3>
+          <div class="subtitle">POS y stock con IA</div>
+          <p class="desc">Caja rápida offline, carga de stock por foto y promociones que cuidan tu margen.</p>
+          <ul class="features">
+            <li>Punto de venta PWA 100% offline y tickets 80mm</li>
+            <li>OCR de facturas mayoristas con alerta de aumentos</li>
+            <li>Motor de promociones y catálogo para WhatsApp</li>
+          </ul>
+          <a href="https://labstudiopna.github.io/ComercioIA/" target="_blank" rel="noopener" class="cta">Ver el producto →</a>
+        </div>
+
+        <!-- ═══ Card 9: FiscoIA España ═══ -->
+        <div class="saas-card card-fisco-es" data-index="8">
+          <span class="meta-badge"><span class="live-dot" aria-hidden="true"></span>En producción</span>
+          <div class="icon-wrap"><img src="https://labstudiopna.github.io/FiscoIA-ES/fiscoia-icon.svg" alt="FiscoIA España" loading="lazy"></div>
+          <h3>FiscoIA España</h3>
+          <div class="subtitle">Escritorio fiscal IA · España</div>
+          <p class="desc">Procesa lotes de facturas en euros, verifica QR VeriFactu y prepara cierres AEAT.</p>
+          <ul class="features">
+            <li>Lotes de hasta 50 facturas PDF/foto con IVA e IRPF</li>
+            <li>Validación QR VeriFactu y alertas Modelo 347</li>
+            <li>Exportación a AEAT, Holded, Quipu y Contasol</li>
+          </ul>
+          <a href="https://labstudiopna.github.io/FiscoIA-ES/" target="_blank" rel="noopener" class="cta">Ver el producto →</a>
+        </div>
       </div>
 
       <div class="touch-hint">
@@ -835,8 +883,8 @@
     const totalCards = cards.length;
 
     // ── Configuración ──
-    const RADIUS = 380;
-    const AUTO_ROTATE_SPEED = 0.15;
+    const RADIUS = 430;
+    const AUTO_ROTATE_SPEED = 0.14;
     const DRAG_SPEED = 0.3;
     const SNAP_SPEED = 0.08;
     const ANGLE_STEP = 360 / totalCards;
@@ -922,7 +970,7 @@
       const x = e.clientX ?? (e.touches ? e.touches[0].clientX : 0);
       const deltaX = x - dragStartX;
       if (Math.abs(deltaX) > 6) didDrag = true;
-      currentAngle = dragStartAngle + deltaX * DRAG_SPEED;
+      currentAngle = dragStartAngle - deltaX * DRAG_SPEED;
       targetAngle = currentAngle;
     }
 
@@ -960,6 +1008,7 @@
       // Si se estaba arrastrando, no interpretar como click
       if (didDrag) { e.preventDefault(); return; }
 
+      e.preventDefault();
       e.stopPropagation();
 
       // Tarjeta que NO está al frente: rotar hasta ella
@@ -971,7 +1020,7 @@
       // Tarjeta al frente: redirigir al producto
       const productUrl = card.querySelector('.cta')?.getAttribute('href');
       if (productUrl) {
-        window.open(productUrl, '_blank');
+        window.open(productUrl, '_blank', 'noopener');
       }
     }
 
@@ -1031,12 +1080,13 @@
         }
       }
 
-      scene.style.transform = `rotateY(${currentAngle}deg)`;
+      scene.style.transform = `rotateY(${-currentAngle}deg)`;
 
       const centerX = wrapper.offsetWidth / 2;
       const centerY = wrapper.offsetHeight / 2;
-      const responsiveRadius = Math.min(wrapper.offsetWidth, 900) / 2.2;
+      const responsiveRadius = Math.min(wrapper.offsetWidth, 1020) / 2.25;
       const r = Math.min(RADIUS, responsiveRadius);
+      const currentAngleRad = currentAngle * (Math.PI / 180);
 
       cards.forEach((card, i) => {
         const cardBaseAngle = (i * ANGLE_STEP) * (Math.PI / 180);
@@ -1049,12 +1099,12 @@
         const breatheRotY = Math.sin(time * 0.5 + i * 0.8) * 2;
         const breatheRotX = Math.cos(time * 0.4 + i * 1.5) * 1.5;
 
-        const lookAngle = -currentAngle;
+        const lookAngle = currentAngle;
 
-        const depth = (z + r) / (2 * r);
-        const opacity = 0.55 + depth * 0.45;
-        const scale = 0.82 + depth * 0.18;
-        const brightness = 0.7 + depth * 0.3;
+        const depth = (Math.cos(cardBaseAngle - currentAngleRad) + 1) / 2;
+        const opacity = 0.42 + depth * 0.58;
+        const scale = 0.80 + depth * 0.20;
+        const brightness = 0.62 + depth * 0.38;
 
         const isActive = card.classList.contains('active');
         const finalScale = isActive ? scale * 1.08 : scale;
@@ -1106,9 +1156,9 @@
   #saas-grid .section-head{ text-align:center; max-width:700px; margin:0 auto 56px; }
   #saas-grid .saas-grid-wrap{
     display:grid;
-    grid-template-columns:repeat(6, 1fr);
+    grid-template-columns:repeat(3, 1fr);
     gap:20px;
-    max-width:900px;
+    max-width:820px;
     margin:0 auto;
   }
   #saas-grid .saas-grid-item{
@@ -1138,7 +1188,7 @@
     display:flex; align-items:center; justify-content:center;
     overflow:hidden; flex-shrink:0;
     background:var(--surface-2); border:1px solid var(--border);
-    transition:transform .3s ease;
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
   #saas-grid .saas-grid-item:hover .saas-grid-icon{
     transform:scale(1.08);
@@ -1159,16 +1209,19 @@
   }
 
   /* Acentos por producto */
-  #saas-grid .sg-fisco{ --accent:var(--coral); }
-  #saas-grid .sg-miprop{ --accent:var(--cyan); }
-  #saas-grid .sg-campo{ --accent:var(--violet); }
-  #saas-grid .sg-constructor{ --accent:var(--coral); }
-  #saas-grid .sg-farma{ --accent:var(--cyan); }
-  #saas-grid .sg-bar{ --accent:var(--violet); }
+  #saas-grid .sg-fisco{       --accent:var(--coral);  --accent-rgb:255,107,74; }
+  #saas-grid .sg-miprop{      --accent:var(--cyan);   --accent-rgb:74,217,232; }
+  #saas-grid .sg-campo{       --accent:var(--violet); --accent-rgb:139,92,246; }
+  #saas-grid .sg-constructor{ --accent:var(--coral);  --accent-rgb:255,107,74; }
+  #saas-grid .sg-farma{       --accent:var(--cyan);   --accent-rgb:74,217,232; }
+  #saas-grid .sg-bar{         --accent:var(--violet); --accent-rgb:139,92,246; }
+  #saas-grid .sg-juria{       --accent:var(--coral);  --accent-rgb:255,107,74; }
+  #saas-grid .sg-comercio{    --accent:var(--cyan);   --accent-rgb:74,217,232; }
+  #saas-grid .sg-fisco-es{    --accent:var(--violet); --accent-rgb:139,92,246; }
 
   #saas-grid .saas-grid-item:hover .saas-grid-icon{
     border-color:var(--accent);
-    box-shadow:0 0 20px rgba(var(--accent),0.15);
+    box-shadow:0 0 20px rgba(var(--accent-rgb),0.22);
   }
 
   @media(max-width:768px){
@@ -1179,12 +1232,12 @@
   }
   @media(max-width:480px){
     #saas-grid{ padding:60px 0; }
-    #saas-grid .saas-grid-wrap{ grid-template-columns:repeat(2, 1fr); gap:12px; }
-    #saas-grid .saas-grid-item{ padding:18px 10px; }
-    #saas-grid .saas-grid-icon{ width:52px; height:52px; border-radius:12px; }
-    #saas-grid .saas-grid-icon img{ width:34px; height:34px; }
-    #saas-grid .saas-grid-name{ font-size:0.8rem; }
-    #saas-grid .saas-grid-tag{ font-size:0.6rem; }
+    #saas-grid .saas-grid-wrap{ grid-template-columns:repeat(3, 1fr); gap:10px; }
+    #saas-grid .saas-grid-item{ padding:16px 8px; gap:10px; }
+    #saas-grid .saas-grid-icon{ width:48px; height:48px; border-radius:12px; }
+    #saas-grid .saas-grid-icon img{ width:32px; height:32px; }
+    #saas-grid .saas-grid-name{ font-size:0.75rem; }
+    #saas-grid .saas-grid-tag{ font-size:0.56rem; }
   }
   </style>
 
@@ -1192,7 +1245,7 @@
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow mono">Productos en producción</p>
-        <h2>Seis SaaS, un mismo <span class="gradient-text">equipo</span>.</h2>
+        <h2>Nueve SaaS, un mismo <span class="gradient-text">equipo</span>.</h2>
         <p>Tocá cualquier icono para visitar la landing de cada producto.</p>
       </div>
       <div class="saas-grid-wrap">
@@ -1237,6 +1290,27 @@
           </div>
           <span class="saas-grid-name">BarIA</span>
           <span class="saas-grid-tag">Gastronomía</span>
+        </a>
+        <a href="https://labstudiopna.github.io/JurIA/" target="_blank" rel="noopener" class="saas-grid-item sg-juria reveal">
+          <div class="saas-grid-icon">
+            <img src="https://labstudiopna.github.io/JurIA/icon.svg" alt="JurIA" loading="lazy">
+          </div>
+          <span class="saas-grid-name">JurIA</span>
+          <span class="saas-grid-tag">Jurídico</span>
+        </a>
+        <a href="https://labstudiopna.github.io/ComercioIA/" target="_blank" rel="noopener" class="saas-grid-item sg-comercio reveal">
+          <div class="saas-grid-icon">
+            <img src="https://labstudiopna.github.io/ComercioIA/icon.svg" alt="ComercioIA" loading="lazy">
+          </div>
+          <span class="saas-grid-name">ComercioIA</span>
+          <span class="saas-grid-tag">Comercio</span>
+        </a>
+        <a href="https://labstudiopna.github.io/FiscoIA-ES/" target="_blank" rel="noopener" class="saas-grid-item sg-fisco-es reveal">
+          <div class="saas-grid-icon">
+            <img src="https://labstudiopna.github.io/FiscoIA-ES/fiscoia-icon.svg" alt="FiscoIA España" loading="lazy">
+          </div>
+          <span class="saas-grid-name">FiscoIA España</span>
+          <span class="saas-grid-tag">Fiscal · ES</span>
         </a>
       </div>
     </div>
