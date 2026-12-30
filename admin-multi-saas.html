@@ -3,255 +3,407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Multi-SaaS — LABStudio.pna</title>
+<title>LABStudio.pna · Admin &amp; Visitas en Vivo</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://vps-6064485-x.dattaweb.com; img-src 'self' https://labstudiopna.github.io https://fiscoia.com.ar data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta name="theme-color" content="#0A110B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LAB Admin">
+<link rel="manifest" href="./admin-manifest.json">
 <link rel="icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<script>
+(function(){
+  window.__adminDeferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    window.__adminDeferredPrompt = e;
+    window.dispatchEvent(new CustomEvent('admin-pwa-ready'));
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./admin-sw.js', { scope: './' }).catch(function(){});
+  }
+})();
+</script>
 <style>
   :root{
-    --bg:#060B15;--surface:#0E1726;--surface2:#131F33;--border:#23324A;--border2:#33496B;
-    --text:#EEF4FC;--dim:#94A3B8;--muted:#64748B;
-    --green:#10B981;--green-bg:rgba(16,185,129,.14);
-    --blue:#38BDF8;--blue-bg:rgba(56,189,248,.14);
-    --amber:#F59E0B;--amber-bg:rgba(245,158,11,.15);
-    --red:#EF4444;--red-bg:rgba(239,68,68,.15);
-    --purple:#A78BFA;--purple-bg:rgba(167,139,250,.15);
-    --br:#009C3B;--es:#C60B1E;--ar:#2563EB;
+    --bg:#0A110B;
+    --card:rgba(20,33,21,.78);
+    --card-solid:#121E13;
+    --border:rgba(251,248,240,.12);
+    --border2:rgba(251,248,240,.22);
+    --text:#F7F4EA;
+    --muted:#8FA084;
+    --gold:#E8C24A;
+    --green:#8FC15E;
+    --green-btn:#4F7334;
+    --red:#FCA5A5;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    background-image:
+      radial-gradient(600px 400px at 88% 4%,rgba(212,160,23,.14),transparent 65%),
+      radial-gradient(560px 420px at 10% 90%,rgba(93,132,56,.18),transparent 70%);
+    min-height:100vh;
+  }
   .hidden{display:none!important}
-  .wrap{max-width:1320px;margin:0 auto;padding:20px 18px 68px}
-  /* Header */
-  .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:18px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand img{width:38px;height:38px;border-radius:10px;border:1px solid var(--border2)}
-  .brand h1{font-size:19px;font-weight:800;letter-spacing:-.02em}
-  .brand p{font-size:12px;color:var(--dim)}
-  .top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  /* Tabs */
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .tab{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:13.5px;font-weight:700;cursor:pointer;transition:.16s}
-  .tab:hover{border-color:var(--border2);color:var(--text)}
-  .tab.active{color:#fff;background:var(--surface2);border-color:var(--blue);box-shadow:0 0 0 1px rgba(56,189,248,.3)}
-  .tab.active[data-saas="br"]{border-color:#009C3B;box-shadow:0 0 0 1px rgba(0,156,59,.4)}
-  .tab.active[data-saas="es"]{border-color:#C60B1E;box-shadow:0 0 0 1px rgba(198,11,30,.45)}
-  .tab.active[data-saas="ar"]{border-color:#2563EB;box-shadow:0 0 0 1px rgba(37,99,235,.45)}
-  .tab img{width:20px;height:20px;border-radius:5px}
-  /* Buttons & inputs */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:.15s}
-  .btn:hover{filter:brightness(1.12)}
-  .btn-primary{background:linear-gradient(135deg,#00682A,#009C3B);border-color:#009C3B;color:#fff}
-  .btn-blue{background:#1D4ED8;border-color:#3B82F6;color:#fff}
-  .btn-amber{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.45);color:#FCD34D}
-  .btn-red{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#FCA5A5}
-  .btn-sm{padding:5px 9px;font-size:12px;border-radius:8px}
-  input,select{background:#09111F;border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:10px;font-size:13.5px;outline:none}
-  input:focus,select:focus{border-color:var(--blue)}
-  /* Auth bar */
-  .auth-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:18px}
-  .auth-bar label{font-size:12.5px;font-weight:700;color:var(--dim)}
-  .auth-bar input{min-width:260px;flex:1}
-  .status-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--amber-bg);color:#FCD34D}
-  .status-pill.ok{background:var(--green-bg);color:#6EE7B7}
-  /* KPIs */
-  .kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
-  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 14px}
-  .kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-bottom:4px}
-  .kpi strong{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
-  /* Grid & Cards */
-  .panel-grid{display:grid;grid-template-columns:1.6fr .9fr;gap:16px;align-items:start}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
-  .card h2{font-size:15.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-  .toolbar input{flex:1;min-width:200px}
-  .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:#09111F;color:var(--dim);font-size:12px;font-weight:600;cursor:pointer}
-  .chip.active{background:var(--blue-bg);border-color:var(--blue);color:#BAE6FD}
-  /* Table */
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted);font-size:13px}
+
+  /* Login ultra simple (1 vez por dispositivo) */
+  .login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{
+    width:100%;max-width:400px;padding:28px 24px;border-radius:20px;
+    background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;
+  }
+  .login-logo{width:56px;height:56px;border-radius:14px;margin:0 auto 12px;display:block;border:1px solid var(--border2)}
+  .login-card h1{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+  .login-card h1 em{color:var(--gold);font-style:normal}
+  .login-card p{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .field{text-align:left;margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  input,select{
+    width:100%;padding:11px 13px;border-radius:11px;
+    border:1px solid var(--border2);background:rgba(10,17,11,.88);
+    color:var(--text);font-size:14px;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--green)}
+  .check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#C7D1BE;margin:10px 0 16px;text-align:left;cursor:pointer}
+  .check-row input{width:auto;accent-color:var(--green)}
+  .login-err{margin-top:10px;font-size:12.5px;color:var(--red)}
+
+  /* App Shell */
+  .wrap{max-width:1140px;margin:0 auto;padding:18px 16px 70px}
+  .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .top-brand{display:flex;align-items:center;gap:11px}
+  .top-brand img{width:40px;height:40px;border-radius:11px;border:1px solid var(--border2)}
+  .top h1{font-size:clamp(20px,3.8vw,28px);letter-spacing:-.02em;line-height:1.15}
+  .top h1 em{color:var(--gold);font-style:normal}
+  .sub{font-size:12.5px;color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:38px;padding:0 13px;border-radius:10px;
+    border:1px solid rgba(251,248,240,.18);background:rgba(251,248,240,.08);
+    color:var(--text);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;
+    transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{background:rgba(251,248,240,.14)}
+  .btn-g{background:var(--green-btn);border-color:var(--green);color:#fff}
+  .btn-g:hover{filter:brightness(1.08)}
+  .btn-gold{background:rgba(232,194,74,.16);border-color:rgba(232,194,74,.45);color:#F7DC7E}
+  .btn-sm{height:32px;padding:0 10px;font-size:12px;border-radius:8px}
+  .btn-full{width:100%;height:42px;font-size:14px}
+
+  /* Main Tabs */
+  .nav-tabs{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+    padding:6px;border-radius:14px;background:rgba(20,33,21,.6);border:1px solid var(--border);
+  }
+  .ntab{
+    flex:1;min-width:140px;height:40px;border-radius:10px;border:1px solid transparent;
+    background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s;
+  }
+  .ntab:hover{color:var(--text)}
+  .ntab.active{background:var(--green-btn);border-color:var(--green);color:#fff}
+
+  /* KPIs & Cards (idéntico al tracker clásico) */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .kpi{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px)}
+  .kpi small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+  .kpi strong{font-family:ui-monospace,SFMono-Regular,monospace;font-size:28px;font-weight:700;color:#FBF8F0}
+  .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}
+  .card{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px);margin-bottom:16px}
+  .grid .card{margin-bottom:0}
+  .card h2{font-size:15.5px;margin-bottom:14px;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+  /* Barras SaaS */
+  .srow{margin-bottom:12px}
+  .srow:last-child{margin-bottom:0}
+  .srow-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+  .bar-bg{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#5D8438,#E8C24A)}
+  .srow-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+  /* Chart 14 días */
+  .chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:140px;align-items:end;padding-top:16px}
+  .cbar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .cbar-val{font-size:10px;color:#C7D1BE;font-family:monospace}
+  .cbar-col{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#8FC15E,#3B5628);min-height:4px}
+  .cbar-lbl{font-size:9px;color:var(--muted);white-space:nowrap}
+
+  /* Geo & Table */
+  .geo-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px}
+  .geo-row:last-child{border:0}
   .twrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{text-align:left;padding:9px 8px;color:var(--dim);font-size:11px;text-transform:uppercase;border-bottom:1px solid var(--border)}
-  td{padding:9px 8px;border-bottom:1px solid rgba(35,50,74,.65);vertical-align:middle}
-  .mono{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px}
-  .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
-  .tag-green{background:var(--green-bg);color:#6EE7B7}
-  .tag-blue{background:var(--blue-bg);color:#7DD3FC}
-  .tag-amber{background:var(--amber-bg);color:#FCD34D}
-  .tag-red{background:var(--red-bg);color:#FCA5A5}
-  .tag-purple{background:var(--purple-bg);color:#DDD6FE}
-  /* Form */
-  .form-row{display:grid;gap:6px;margin-bottom:11px}
-  .form-row label{font-size:12px;color:var(--dim);font-weight:600}
+  th{text-align:left;padding:9px 8px;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.12);font-size:11px;text-transform:uppercase}
+  td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+  .tag{display:inline-block;padding:2px 8px;border-radius:99px;background:rgba(143,193,94,.18);border:1px solid rgba(143,193,94,.35);color:#C4EA9B;font-weight:700;font-size:11.5px}
+  .tag-gold{background:rgba(232,194,74,.18);border-color:rgba(232,194,74,.4);color:#F7DC7E}
+  .tag-red{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.38);color:#FCA5A5}
+  .url-cell{max-width:260px;overflow:hidden;text-overflow:ellipsis;color:#9FB094}
+
+  /* Claves FiscoIA */
+  .country-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .cbtn{
+    display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;
+    border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);
+    font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .cbtn img{width:20px;height:20px;border-radius:5px}
+  .cbtn.active{background:rgba(143,193,94,.18);border-color:var(--green);color:#fff}
+  .secret-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .secret-bar input{flex:1;min-width:220px}
+  .fisco-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:16px;align-items:start}
   .form-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  /* SaaS Directory Grid */
-  .saas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-  .saas-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:10px}
-  .saas-head{display:flex;align-items:center;gap:11px}
-  .saas-head img{width:40px;height:40px;border-radius:10px;background:#09111F;object-fit:cover;border:1px solid var(--border2)}
-  .saas-head h3{font-size:15px;font-weight:800}
-  .saas-head small{color:var(--dim);font-size:12px;display:block}
-  .saas-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-  .toast{position:fixed;bottom:20px;right:20px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-  .toast.ok{background:#065F46;color:#D1FAE5;border:1px solid #10B981}
-  .toast.err{background:#7F1D1D;color:#FEE2E2;border:1px solid #EF4444}
-  @media(max-width:1024px){.kpis{grid-template-columns:repeat(4,1fr)}.panel-grid{grid-template-columns:1fr}}
-  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.form-2{grid-template-columns:1fr}}
+
+  /* Mis 10 SaaS */
+  .saas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .scard{
+    padding:14px;border-radius:14px;background:rgba(12,20,13,.85);border:1px solid var(--border);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .shead{display:flex;align-items:center;gap:10px}
+  .shead img{width:38px;height:38px;border-radius:10px;border:1px solid var(--border2);background:#0A110B}
+  .shead strong{font-size:14.5px;display:block}
+  .shead small{font-size:12px;color:var(--muted)}
+  .slinks{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* Modal instalar PWA */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:999}
+  .modal-card{width:100%;max-width:420px;background:var(--card-solid);border:1px solid var(--border2);border-radius:18px;padding:22px}
+  .modal-card h3{font-size:17px;color:var(--gold);margin-bottom:10px}
+  .modal-card ol{padding-left:18px;font-size:13.5px;color:#DCE4D6;display:grid;gap:7px;margin-bottom:16px}
+
+  .toast{position:fixed;bottom:18px;right:18px;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:700;z-index:1000;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .toast.ok{background:#23441D;color:#D9F99D;border:1px solid var(--green)}
+  .toast.err{background:#5C1818;color:#FEE2E2;border:1px solid #EF4444}
+
+  @media(max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid,.fisco-grid{grid-template-columns:1fr}
+    .cbar-lbl{font-size:8px}
+  }
+  @media(max-width:520px){
+    .form-2{grid-template-columns:1fr}
+    .ntab{font-size:12.5px;min-width:105px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <img src="https://labstudiopna.github.io/android-chrome-192x192.png" alt="LABStudio.pna">
+
+<!-- PANTALLA DE ENTRADA SIMPLE (se pide 1 sola vez si marcás Recordar) -->
+<section id="loginView" class="login-shell">
+  <div class="login-card">
+    <img class="login-logo" src="./android-chrome-192x192.png" alt="LABStudio.pna">
+    <h1>LABStudio<em>.pna</em></h1>
+    <p>Admin Multi-SaaS · Visitas en Vivo · Claves</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="inPanelKey">Clave del Panel de Visitas</label>
+        <input id="inPanelKey" type="password" placeholder="Tu clave (ej: LAB...)" required autocomplete="current-password">
+      </div>
+      <label class="check-row">
+        <input id="chkRemember" type="checkbox" checked>
+        <span>Recordar en este dispositivo (entrar directo)</span>
+      </label>
+      <button class="btn btn-g btn-full" type="submit">Entrar al Panel</button>
+    </form>
+    <button id="btnInstallLogin" class="btn btn-gold btn-full" style="margin-top:10px" type="button">📲 Instalar App en el Escritorio</button>
+    <div id="loginErr" class="login-err hidden"></div>
+  </div>
+</section>
+
+<!-- PANEL PRINCIPAL -->
+<div id="appView" class="wrap hidden">
+  <header class="top">
+    <div class="top-brand">
+      <img src="./android-chrome-192x192.png" alt="LABStudio">
       <div>
-        <h1>Admin Multi-SaaS · LABStudio.pna</h1>
-        <p>Gestión centralizada de claves, trials, QA y visitas en vivo · AR · ES · BR · 10 SaaS</p>
+        <h1>LABStudio<em>.pna</em> · Visitas &amp; Admin</h1>
+        <div class="sub" id="lastUpdated">Todas tus SaaS · Actualizando...</div>
       </div>
     </div>
-    <div class="top-actions">
-      <a class="btn btn-amber" href="https://vps-6064485-x.dattaweb.com/webhook/labstudio-stats" target="_blank" rel="noopener">📊 Visitas en Vivo</a>
-      <a class="btn" href="https://labstudiopna.github.io/" target="_blank" rel="noopener">🌐 Catálogo LABStudio</a>
-      <button class="btn" id="btnReload" type="button">🔄 Actualizar</button>
+    <div class="actions">
+      <button id="btnInstallTop" class="btn btn-gold" type="button">📲 Instalar en Escritorio</button>
+      <button id="btnRefresh" class="btn btn-g" type="button">🔄 Actualizar</button>
+      <a id="btnCsv" class="btn" href="#" download="visitas-labstudio.csv">📥 CSV</a>
+      <a id="btnClassic" class="btn" href="#" target="_blank" rel="noopener">↗ Vista Clásica</a>
+      <button id="btnLock" class="btn" type="button" title="Cerrar sesión y olvidar clave en este equipo">🔒 Salir</button>
     </div>
   </header>
 
-  <nav class="tabs" id="saasTabs">
-    <button class="tab active" data-saas="br" type="button">
-      <img src="https://labstudiopna.github.io/FiscoIA-BR/icon-192.png" alt="FiscoIA BR"> 🇧🇷 FiscoIA Brasil
-    </button>
-    <button class="tab" data-saas="es" type="button">
-      <img src="https://labstudiopna.github.io/FiscoIA-ES/icon-192.png" alt="FiscoIA ES"> 🇪🇸 FiscoIA España
-    </button>
-    <button class="tab" data-saas="ar" type="button">
-      <img src="https://labstudiopna.github.io/FiscoIA/icon-192.png" alt="FiscoIA AR"> 🇦🇷 FiscoIA Argentina
-    </button>
-    <button class="tab" data-saas="all" type="button">
-      🧩 Todas las SaaS (10) + Tracker
-    </button>
+  <nav class="nav-tabs">
+    <button class="ntab active" data-tab="visitas" type="button">📊 Visitas en Vivo</button>
+    <button class="ntab" data-tab="claves" type="button">🔑 Claves FiscoIA (AR·ES·BR)</button>
+    <button class="ntab" data-tab="saas" type="button">🚀 Mis 10 SaaS</button>
   </nav>
 
-  <!-- Panel Admin FiscoIA (AR / ES / BR) -->
-  <section id="fiscoPanel">
-    <div class="auth-bar">
-      <label for="secretInput">🔑 Admin Secret (<span id="secretSaasLabel">FiscoIA Brasil</span>):</label>
-      <input id="secretInput" type="password" placeholder="Ingresá tu x-admin-secret (se guarda solo en esta pestaña)" autocomplete="off">
-      <button class="btn btn-primary" id="btnConnect" type="button">Conectar y Listar</button>
-      <button class="btn" id="btnQa" type="button">🤖 Ejecutar QA</button>
-      <button class="btn btn-red btn-sm" id="btnLogout" type="button">Salir</button>
-      <span class="status-pill" id="connStatus">Sin conectar</span>
+  <!-- TAB 1: VISITAS EN VIVO (vista limpia estilo clásico) -->
+  <section id="tab-visitas">
+    <div class="kpis">
+      <div class="kpi"><small>Total Histórico</small><strong id="vTotal">—</strong></div>
+      <div class="kpi"><small>Visitas Hoy (ARG)</small><strong id="vHoy" style="color:var(--green)">—</strong></div>
+      <div class="kpi"><small>Últimos 7 días</small><strong id="v7" style="color:var(--gold)">—</strong></div>
+      <div class="kpi"><small>Mobile vs PC</small><strong id="vMob">—</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Tráfico por SaaS <span class="muted">acumulado + hoy</span></h2>
+        <div id="saasBars"><p class="muted">Cargando...</p></div>
+      </div>
+      <div class="card">
+        <h2>Top Ciudades y Países</h2>
+        <div id="topCities"><p class="muted">Cargando...</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Últimos 14 días (Hora Argentina)</h2>
+      <div class="chart" id="chart14"></div>
+    </div>
+
+    <div class="card">
+      <h2>Últimas 25 Visitas en Tiempo Real <span class="muted">Cero IPs guardadas</span></h2>
+      <div class="twrap">
+        <table>
+          <thead><tr><th>Fecha ARG</th><th>SaaS</th><th>Ubicación</th><th>Equipo</th><th>Página</th></tr></thead>
+          <tbody id="recentTbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CLAVES FISCOIA (BR / ES / AR) -->
+  <section id="tab-claves" class="hidden">
+    <div class="country-bar">
+      <button class="cbtn active" data-country="br" type="button">
+        <img src="https://labstudiopna.github.io/FiscoIA-BR/icon-192.png" alt="BR"> 🇧🇷 FiscoIA Brasil
+      </button>
+      <button class="cbtn" data-country="es" type="button">
+        <img src="https://labstudiopna.github.io/FiscoIA-ES/icon-192.png" alt="ES"> 🇪🇸 FiscoIA España
+      </button>
+      <button class="cbtn" data-country="ar" type="button">
+        <img src="https://labstudiopna.github.io/FiscoIA/icon-192.png" alt="AR"> 🇦🇷 FiscoIA Argentina
+      </button>
+      <button class="btn btn-sm" id="btnRunQa" type="button" style="margin-left:auto">🤖 Ejecutar QA</button>
+    </div>
+
+    <div class="card" style="padding:14px">
+      <div class="secret-bar" style="margin-bottom:0">
+        <input id="fiscoSecret" type="password" placeholder="Clave Admin de FiscoIA (se guarda en este dispositivo si la ingresás una vez)">
+        <button class="btn btn-g" id="btnLoadUsers" type="button">Conectar y Listar</button>
+        <span class="tag" id="fiscoStatus">Listo</span>
+      </div>
     </div>
 
     <div class="kpis">
-      <div class="kpi"><small>Total</small><strong id="kTotal">—</strong></div>
-      <div class="kpi"><small>Activos Pagos</small><strong id="kPagos" style="color:#6EE7B7">—</strong></div>
-      <div class="kpi"><small>En Trial</small><strong id="kTrial" style="color:#7DD3FC">—</strong></div>
-      <div class="kpi"><small>Trial ≤ 2 días</small><strong id="kCerrar" style="color:#FCD34D">—</strong></div>
-      <div class="kpi"><small>Cupo ≥ 80%</small><strong id="kCupo" style="color:#FDBA74">—</strong></div>
-      <div class="kpi"><small>Vencidos</small><strong id="kVencidos" style="color:#FCA5A5">—</strong></div>
-      <div class="kpi"><small>MRR Est.</small><strong id="kMrr" style="font-size:18px;color:#DDD6FE">—</strong></div>
+      <div class="kpi"><small>Total Usuarios</small><strong id="fTotal">—</strong></div>
+      <div class="kpi"><small>Activos Pagos</small><strong id="fPagos" style="color:var(--green)">—</strong></div>
+      <div class="kpi"><small>En Trial</small><strong id="fTrial" style="color:var(--gold)">—</strong></div>
+      <div class="kpi"><small>MRR Estimado</small><strong id="fMrr" style="font-size:22px">—</strong></div>
     </div>
 
-    <div class="panel-grid">
+    <div class="fisco-grid">
       <div class="card">
         <h2>
-          <span>Usuarios — <span id="tableSaasTitle">FiscoIA Brasil</span></span>
-          <span class="mono" style="color:var(--dim)" id="countShown">0 usuarios</span>
+          <span>Contadores — <span id="fTitle">FiscoIA Brasil</span></span>
+          <span class="muted mono" id="fCount">0 usuarios</span>
         </h2>
-        <div class="toolbar">
-          <input id="searchInput" type="search" placeholder="Buscar por email, nombre, plan o clave...">
-          <button class="chip active" data-filter="todos" type="button">Todos</button>
-          <button class="chip" data-filter="pagos" type="button">Pagos</button>
-          <button class="chip" data-filter="trial" type="button">Trial</button>
-          <button class="chip" data-filter="por_cerrar" type="button">≤2d</button>
-          <button class="chip" data-filter="vencidos" type="button">Vencidos</button>
+        <div style="margin-bottom:12px">
+          <input id="fSearch" type="search" placeholder="Buscar por email, nombre, plan o clave...">
         </div>
         <div class="twrap">
           <table>
-            <thead>
-              <tr>
-                <th>Usuario</th>
-                <th>Estado / Plan</th>
-                <th>Clave</th>
-                <th>Vencimiento</th>
-                <th>Uso</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="usersTbody">
-              <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">Ingresá el Admin Secret y hacé clic en "Conectar y Listar".</td></tr>
-            </tbody>
+            <thead><tr><th>Usuario</th><th>Plan</th><th>Clave</th><th>Vence</th><th></th></tr></thead>
+            <tbody id="fTbody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Ingresá tu clave Admin arriba y tocá "Conectar y Listar".</td></tr></tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h2>⚡ Alta / Gestión Rápida <span class="tag tag-blue" id="endpointBadge">fiscoia-br-admin-clave</span></h2>
-        <form id="adminForm">
-          <div class="form-row">
-            <label>Email del contador / estudio</label>
-            <input id="fEmail" type="email" required placeholder="estudio@ejemplo.com">
+        <h2>⚡ Alta / Renovar / Suspender</h2>
+        <form id="fAdminForm">
+          <div class="field">
+            <label>Email</label>
+            <input id="aEmail" type="email" required placeholder="estudio@ejemplo.com">
           </div>
-          <div class="form-row">
-            <label>Nombre completo</label>
-            <input id="fNombre" type="text" placeholder="Nombre o Estudio Contable">
+          <div class="field">
+            <label>Nombre / Estudio</label>
+            <input id="aNombre" type="text" placeholder="Nombre del contador">
           </div>
           <div class="form-2">
-            <div class="form-row">
+            <div class="field">
               <label>Acción</label>
-              <select id="fAccion">
-                <option value="alta">Alta / Activar Plan</option>
+              <select id="aAccion">
+                <option value="alta">Activar / Renovar</option>
                 <option value="regenerar">Regenerar Clave</option>
-                <option value="suspender">Suspender Acceso</option>
-                <option value="consultar">Solo Consultar</option>
+                <option value="suspender">Suspender</option>
+                <option value="consultar">Consultar</option>
               </select>
             </div>
-            <div class="form-row">
+            <div class="field">
               <label>Plan</label>
-              <select id="fPlan">
+              <select id="aPlan">
                 <option value="mensual">Mensual</option>
                 <option value="trimestral">Trimestral</option>
                 <option value="anual">Anual</option>
-                <option value="estudio">Estudio / Escritório</option>
-                <option value="trial">Trial (5 días)</option>
-                <option value="fundador">Fundador (Sin venc.)</option>
+                <option value="estudio">Estudio</option>
+                <option value="trial">Trial (5d)</option>
+                <option value="fundador">Fundador</option>
               </select>
             </div>
           </div>
           <div class="form-2">
-            <div class="form-row">
-              <label>Días de vigencia</label>
-              <input id="fDias" type="number" value="30" min="1" max="3650">
+            <div class="field">
+              <label>Días</label>
+              <input id="aDias" type="number" value="30" min="1" max="3650">
             </div>
-            <div class="form-row">
-              <label>Enviar email con clave</label>
-              <select id="fEnviarEmail">
-                <option value="true">Sí, enviar por Gmail</option>
-                <option value="false">No, solo guardar</option>
+            <div class="field">
+              <label>Enviar Email</label>
+              <select id="aMail">
+                <option value="true">Sí (Gmail)</option>
+                <option value="false">No</option>
               </select>
             </div>
           </div>
-          <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit">Ejecutar Acción</button>
+          <button class="btn btn-g btn-full" type="submit">Aplicar</button>
         </form>
-        <pre id="actionResult" class="mono hidden" style="margin-top:12px;padding:10px;background:#09111F;border:1px solid var(--border);border-radius:10px;overflow:auto;max-height:190px;color:#A7F3D0"></pre>
+        <pre id="aResult" class="mono hidden" style="margin-top:12px;padding:10px;border-radius:10px;background:#0A110B;border:1px solid var(--border);font-size:11.5px;overflow:auto;max-height:170px;color:#C4EA9B"></pre>
       </div>
     </div>
   </section>
 
-  <!-- Directorio Multi-SaaS (10 productos + Tracker) -->
-  <section id="allSaasPanel" class="hidden">
-    <div class="card" style="margin-bottom:16px">
-      <h2>
-        <span>🌐 Ecosistema Completo LABStudio.pna (10 SaaS + Tracker Centralizado)</span>
-        <a class="btn btn-amber btn-sm" href="https://vps-6064485-x.dattaweb.com/webhook/labstudio-stats" target="_blank" rel="noopener">Abrir Panel de Visitas en Vivo ↗</a>
-      </h2>
-      <p style="font-size:13px;color:var(--dim);margin-bottom:16px">
-        Todas las plataformas reportan visitas a <code class="mono">/webhook/labstudio-visitas</code> y cuentan con PWA instalable para iPhone, iPad, Android y PC.
-      </p>
+  <!-- TAB 3: MIS 10 SAAS -->
+  <section id="tab-saas" class="hidden">
+    <div class="card">
+      <h2>🚀 Accesos Rápidos — Todas las SaaS (10) <a class="btn btn-sm" href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Abrir Catálogo ↗</a></h2>
       <div class="saas-grid" id="saasGrid"></div>
     </div>
   </section>
 </div>
+
+<!-- MODAL INSTRUCCIONES INSTALAR PWA (iOS / iPad / Safari / Fallback) -->
+<div id="installModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h3>📲 Instalar LAB Admin en el Escritorio</h3>
+    <div id="installSteps"></div>
+    <button class="btn btn-g btn-full" id="btnCloseInstall" type="button">Entendido</button>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -259,255 +411,360 @@
   'use strict';
 
   const BASE = 'https://vps-6064485-x.dattaweb.com/webhook';
+  const KEY_STORAGE = 'labstudio_panel_key_v1';
+  const FISCO_KEY_PREFIX = 'labstudio_fisco_admin_v1_';
 
-  const SAAS_CFG = {
-    br: {
-      name: 'FiscoIA Brasil',
-      endpoint: `${BASE}/fiscoia-br-admin-clave`,
-      endpointName: 'fiscoia-br-admin-clave',
-      qa: `${BASE}/fiscoia-br-qa-run`,
-      sessionKey: 'lab_admin_secret_br',
-      currency: 'R$',
-      locale: 'pt-BR',
-      prices: { mensual: 249, pro: 249, trimestral: 199, anual: 179, estudio: 499 }
-    },
-    es: {
-      name: 'FiscoIA España',
-      endpoint: `${BASE}/fiscoia-es-admin-clave`,
-      endpointName: 'fiscoia-es-admin-clave',
-      qa: `${BASE}/fiscoia-es-qa-run`,
-      sessionKey: 'lab_admin_secret_es',
-      currency: '€',
-      locale: 'es-ES',
-      prices: { mensual: 49, pro: 49, trimestral: 33.33, anual: 30, estudio: 99 }
-    },
-    ar: {
-      name: 'FiscoIA Argentina',
-      endpoint: `${BASE}/fiscoia-admin-clave`,
-      endpointName: 'fiscoia-admin-clave',
-      qa: `${BASE}/fiscoia-qa-run`,
-      sessionKey: 'lab_admin_secret_ar',
-      currency: 'USD',
-      locale: 'es-AR',
-      prices: { mensual: 60, pro: 60, trimestral: 50, anual: 45, estudio: 120 }
-    }
+  const FISCO = {
+    br: { name: 'FiscoIA Brasil', ep: `${BASE}/fiscoia-br-admin-clave`, qa: `${BASE}/fiscoia-br-qa-run`, cur: 'R$', loc: 'pt-BR', p: { mensual: 249, pro: 249, trimestral: 199, anual: 179, estudio: 499 } },
+    es: { name: 'FiscoIA España', ep: `${BASE}/fiscoia-es-admin-clave`, qa: `${BASE}/fiscoia-es-qa-run`, cur: '€', loc: 'es-ES', p: { mensual: 49, pro: 49, trimestral: 33.33, anual: 30, estudio: 99 } },
+    ar: { name: 'FiscoIA Argentina', ep: `${BASE}/fiscoia-admin-clave`, qa: `${BASE}/fiscoia-qa-run`, cur: 'USD', loc: 'es-AR', p: { mensual: 60, pro: 60, trimestral: 50, anual: 45, estudio: 120 } }
   };
 
-  const ALL_SAAS = [
-    { name: 'FiscoIA Brasil 🇧🇷', cat: 'Contabilidade IA · RFB · SPED · Trilingüe', icon: 'https://labstudiopna.github.io/FiscoIA-BR/icon-192.png', landing: 'https://labstudiopna.github.io/FiscoIA-BR/', app: 'https://labstudiopna.github.io/FiscoIA-BR/agente-contador.html', guide: 'https://labstudiopna.github.io/FiscoIA-BR/guia-completa.html', admin: 'https://labstudiopna.github.io/FiscoIA-BR/admin-fiscoia.html', tracker: 'FiscoIA-BR' },
-    { name: 'FiscoIA España 🇪🇸', cat: 'Asesorías & Gestorías · AEAT · VeriFactu', icon: 'https://labstudiopna.github.io/FiscoIA-ES/icon-192.png', landing: 'https://labstudiopna.github.io/FiscoIA-ES/', app: 'https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html', guide: 'https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html', admin: 'https://labstudiopna.github.io/FiscoIA-ES/admin-fiscoia.html', tracker: 'FiscoIA-ES' },
-    { name: 'FiscoIA Argentina 🇦🇷', cat: 'Contadores · ARCA · Libro IVA Digital', icon: 'https://labstudiopna.github.io/FiscoIA/icon-192.png', landing: 'https://fiscoia.com.ar/', app: 'https://fiscoia.com.ar/agente-contador.html', guide: 'https://fiscoia.com.ar/guia-completa.html', admin: '', tracker: 'FiscoIA' },
-    { name: 'MiPropIA', cat: 'Inmobiliarias · CRM & Tasación IA', icon: 'https://labstudiopna.github.io/MiPropIA/icon-192.png', landing: 'https://labstudiopna.github.io/MiPropIA/', app: '', guide: '', admin: '', tracker: 'MiPropIA' },
-    { name: 'CampoIA', cat: 'Agro · Satelital Copernicus & Márgenes', icon: 'https://labstudiopna.github.io/CampoIA/icon-192.png', landing: 'https://labstudiopna.github.io/CampoIA/', app: '', guide: '', admin: '', tracker: 'CampoIA' },
-    { name: 'ConstructorIA', cat: 'Obra · Cómputos, Presupuestos & Índice', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', landing: 'https://labstudiopna.github.io/ConstructorIA/', app: '', guide: '', admin: '', tracker: 'ConstructorIA' },
-    { name: 'FarmaIA', cat: 'Farmacias · Vademécum & Alertas ANMAT', icon: 'https://labstudiopna.github.io/FarmaIA/icon-192.png', landing: 'https://labstudiopna.github.io/FarmaIA/', app: '', guide: '', admin: '', tracker: 'FarmaIA' },
-    { name: 'BarIA', cat: 'Gastronomía · Costos, Escandallos & Menú', icon: 'https://labstudiopna.github.io/BarIA/icon-192.png', landing: 'https://labstudiopna.github.io/BarIA/', app: '', guide: '', admin: '', tracker: 'BarIA' },
-    { name: 'JurIA', cat: 'Estudios Jurídicos · Expedientes & Escritos', icon: 'https://labstudiopna.github.io/JurIA/icon-192.png', landing: 'https://labstudiopna.github.io/JurIA/', app: '', guide: '', admin: '', tracker: 'JurIA' },
-    { name: 'ComercioIA', cat: 'Retail & PyMEs · Rentabilidad & Stock IA', icon: 'https://labstudiopna.github.io/ComercioIA/icon-192.png', landing: 'https://labstudiopna.github.io/ComercioIA/', app: '', guide: '', admin: '', tracker: 'ComercioIA' }
+  const SAAS_LIST = [
+    { name: 'FiscoIA Brasil 🇧🇷', desc: 'Contabilidade IA · RFB · SPED', icon: 'https://labstudiopna.github.io/FiscoIA-BR/icon-192.png', url: 'https://labstudiopna.github.io/FiscoIA-BR/', app: 'https://labstudiopna.github.io/FiscoIA-BR/agente-contador.html', guide: 'https://labstudiopna.github.io/FiscoIA-BR/guia-completa.html' },
+    { name: 'FiscoIA España 🇪🇸', desc: 'Asesorías · AEAT · VeriFactu', icon: 'https://labstudiopna.github.io/FiscoIA-ES/icon-192.png', url: 'https://labstudiopna.github.io/FiscoIA-ES/', app: 'https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html', guide: 'https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html' },
+    { name: 'FiscoIA Argentina 🇦🇷', desc: 'Contadores · ARCA · IVA Digital', icon: 'https://labstudiopna.github.io/FiscoIA/icon-192.png', url: 'https://fiscoia.com.ar/', app: 'https://fiscoia.com.ar/agente-contador.html', guide: 'https://fiscoia.com.ar/guia-completa.html' },
+    { name: 'MiPropIA', desc: 'Inmobiliarias · Tasación & CRM', icon: 'https://labstudiopna.github.io/MiPropIA/icon-192.png', url: 'https://labstudiopna.github.io/MiPropIA/', app: 'https://labstudiopna.github.io/MiPropIA/agente-inmobiliario.html', guide: '' },
+    { name: 'CampoIA', desc: 'Agro · Satelital & Márgenes', icon: 'https://labstudiopna.github.io/CampoIA/icon-192.png', url: 'https://labstudiopna.github.io/CampoIA/', app: 'https://labstudiopna.github.io/CampoIA/agente-campo.html', guide: '' },
+    { name: 'ConstructorIA', desc: 'Obra · Cómputos & Índice', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', url: 'https://labstudiopna.github.io/ConstructorIA/', app: 'https://labstudiopna.github.io/ConstructorIA/agente-constructor.html', guide: '' },
+    { name: 'FarmaIA', desc: 'Farmacias · Alertas ANMAT', icon: 'https://labstudiopna.github.io/FarmaIA/icon-192.png', url: 'https://labstudiopna.github.io/FarmaIA/', app: 'https://labstudiopna.github.io/FarmaIA/agente-farmacia.html', guide: '' },
+    { name: 'BarIA', desc: 'Gastronomía · Costos & Menú', icon: 'https://labstudiopna.github.io/BarIA/icon-192.png', url: 'https://labstudiopna.github.io/BarIA/', app: 'https://labstudiopna.github.io/BarIA/agente-baria.html', guide: '' },
+    { name: 'JurIA', desc: 'Estudios Jurídicos · Escritos', icon: 'https://labstudiopna.github.io/JurIA/icon-192.png', url: 'https://labstudiopna.github.io/JurIA/', app: 'https://labstudiopna.github.io/JurIA/agente-juria.html', guide: '' },
+    { name: 'ComercioIA', desc: 'Retail & PyMEs · POS Offline', icon: 'https://labstudiopna.github.io/ComercioIA/icon-192.png', url: 'https://labstudiopna.github.io/ComercioIA/', app: 'https://labstudiopna.github.io/ComercioIA/app.html', guide: '' }
   ];
 
-  let activeSaas = 'br';
-  let users = [];
-  let filter = 'todos';
-  let toastTimer = null;
-
   const $ = (id) => document.getElementById(id);
-  const esc = (v) => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  let panelKey = '';
+  let country = 'br';
+  let fiscoUsers = [];
+  let autoTimer = null;
+  let toastTimer = null;
+  let deferredPrompt = window.__adminDeferredPrompt || null;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
 
   function toast(msg, type = 'ok') {
     const el = $('toast');
     el.textContent = msg;
     el.className = `toast ${type}`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
   }
 
-  function renderDirectory() {
-    $('saasGrid').innerHTML = ALL_SAAS.map(s => `
-      <div class="saas-card">
-        <div class="saas-head">
-          <img src="${esc(s.icon)}" alt="${esc(s.name)}" onerror="this.style.visibility='hidden'">
-          <div>
-            <h3>${esc(s.name)}</h3>
-            <small>${esc(s.cat)}</small>
-          </div>
-        </div>
-        <div style="font-size:11.5px;color:var(--dim)">
-          Tracker: <span class="tag tag-green">${esc(s.tracker)}</span>
-          <span class="tag tag-blue">PWA iOS/Android/PC</span>
-        </div>
-        <div class="saas-links">
-          <a class="btn btn-sm btn-blue" href="${esc(s.landing)}" target="_blank" rel="noopener">Landing ↗</a>
-          ${s.app ? `<a class="btn btn-sm" href="${esc(s.app)}" target="_blank" rel="noopener">App ↗</a>` : ''}
-          ${s.guide ? `<a class="btn btn-sm" href="${esc(s.guide)}" target="_blank" rel="noopener">Guía ↗</a>` : ''}
-          ${s.admin ? `<a class="btn btn-sm btn-amber" href="${esc(s.admin)}" target="_blank" rel="noopener">Admin ↗</a>` : ''}
-        </div>
-      </div>
-    `).join('');
+  // PWA Install handling
+  window.addEventListener('admin-pwa-ready', () => { deferredPrompt = window.__adminDeferredPrompt; });
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+  if (isStandalone) {
+    $('btnInstallTop').classList.add('hidden');
+    $('btnInstallLogin').classList.add('hidden');
   }
 
-  async function apiCall(payload) {
-    const cfg = SAAS_CFG[activeSaas];
-    const secret = ($('secretInput').value || sessionStorage.getItem(cfg.sessionKey) || '').trim();
-    if (!secret) throw new Error('Ingresá tu Admin Secret primero.');
-    sessionStorage.setItem(cfg.sessionKey, secret);
-    const res = await fetch(cfg.endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret },
-      body: JSON.stringify(payload)
-    });
-    const text = await res.text();
-    let data = {};
-    try { data = JSON.parse(text); } catch { data = { ok: false, error: text || `HTTP ${res.status}` }; }
-    if (!res.ok || data.ok === false) throw new Error(data.error || data.mensaje || `HTTP ${res.status}`);
-    return data;
-  }
-
-  function renderUsers() {
-    const q = ($('searchInput').value || '').trim().toLowerCase();
-    const list = users.filter(u => {
-      const p = String(u.plan || '').toLowerCase();
-      if (filter === 'pagos' && !(['mensual','trimestral','anual','pro','estudio'].includes(p) && u.acceso)) return false;
-      if (filter === 'trial' && !((p === 'trial' || p === 'gratis') && u.acceso)) return false;
-      if (filter === 'por_cerrar' && !u.esTrialCerrar) return false;
-      if (filter === 'vencidos' && u.acceso) return false;
-      if (!q) return true;
-      return `${u.email||''} ${u.nombre||''} ${u.plan||''} ${u.codigoAcceso||''}`.toLowerCase().includes(q);
-    });
-    $('countShown').textContent = `${list.length} de ${users.length} usuarios`;
-    if (!list.length) {
-      $('usersTbody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Sin resultados para este filtro.</td></tr>';
+  async function triggerInstall() {
+    const p = deferredPrompt || window.__adminDeferredPrompt;
+    if (isStandalone) { toast('Ya la estás usando instalada como App'); return; }
+    if (p) {
+      p.prompt();
+      try { await p.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      window.__adminDeferredPrompt = null;
       return;
     }
-    $('usersTbody').innerHTML = list.map(u => {
-      const plan = String(u.plan || '').toLowerCase();
-      let badge = `<span class="tag tag-green">✓ ${esc(plan.toUpperCase())}</span>`;
-      if (plan === 'fundador' || plan === 'admin') badge = `<span class="tag tag-purple">★ ${esc(plan.toUpperCase())}</span>`;
-      else if (!u.acceso) badge = `<span class="tag tag-red">● ${esc((plan||'INACTIVO').toUpperCase())}</span>`;
-      else if (plan === 'trial' || plan === 'gratis') badge = u.esTrialCerrar ? `<span class="tag tag-amber">⏳ TRIAL ≤2d</span>` : `<span class="tag tag-blue">🧪 TRIAL</span>`;
+    const steps = $('installSteps');
+    if (isIOS) {
+      steps.innerHTML = `<ol>
+        <li>En Safari, tocá el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba ⬆️).</li>
+        <li>Elegí <strong>"Agregar a pantalla de inicio"</strong> (o "Añadir a la pantalla de inicio").</li>
+        <li>Tocá <strong>Agregar</strong>. Te queda el ícono <strong>LAB Admin</strong> listo para entrar directo.</li>
+      </ol>`;
+    } else {
+      steps.innerHTML = `<ol>
+        <li>En <strong>Chrome o Edge (PC)</strong>: hacé clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones (o menú ⋮ → Guardar y compartir → Instalar página como app).</li>
+        <li>En <strong>Android</strong>: tocá el menú <strong>⋮</strong> → <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</li>
+        <li>Queda fijada en tu escritorio como app propia y entra directo sin pedirte clave.</li>
+      </ol>`;
+    }
+    $('installModal').classList.remove('hidden');
+  }
+  $('btnInstallTop').addEventListener('click', triggerInstall);
+  $('btnInstallLogin').addEventListener('click', triggerInstall);
+  $('btnCloseInstall').addEventListener('click', () => $('installModal').classList.add('hidden'));
+  $('installModal').addEventListener('click', (e) => { if (e.target.id === 'installModal') $('installModal').classList.add('hidden'); });
+
+  // Render Mis 10 SaaS
+  $('saasGrid').innerHTML = SAAS_LIST.map(s => `
+    <div class="scard">
+      <div class="shead">
+        <img src="${esc(s.icon)}" alt="${esc(s.name)}" onerror="this.style.visibility='hidden'">
+        <div><strong>${esc(s.name)}</strong><small>${esc(s.desc)}</small></div>
+      </div>
+      <div class="slinks">
+        <a class="btn btn-sm btn-g" href="${esc(s.url)}" target="_blank" rel="noopener">Landing ↗</a>
+        ${s.app ? `<a class="btn btn-sm" href="${esc(s.app)}" target="_blank" rel="noopener">App ↗</a>` : ''}
+        ${s.guide ? `<a class="btn btn-sm" href="${esc(s.guide)}" target="_blank" rel="noopener">Guía ↗</a>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // Cargar Visitas en Vivo (mismo JSON que labstudio-stats)
+  async function loadStats(silent = false) {
+    const url = `${BASE}/labstudio-stats?k=${encodeURIComponent(panelKey)}&format=json`;
+    const res = await fetch(url, { cache: 'no-store' });
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch { throw new Error('Clave incorrecta o respuesta inválida'); }
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Clave incorrecta');
+
+    // Update shortcuts with saved key
+    $('btnCsv').href = `${BASE}/labstudio-stats?k=${encodeURIComponent(panelKey)}&format=csv`;
+    $('btnClassic').href = `${BASE}/labstudio-stats?k=${encodeURIComponent(panelKey)}`;
+    $('lastUpdated').textContent = `Todas tus SaaS · Actualizado: ${data.actualizadoAR || ''} ARG`;
+
+    const dev = data.byDevice || { Mobile: 0, Desktop: 0 };
+    const devTot = (dev.Mobile || 0) + (dev.Desktop || 0);
+    const mobPct = devTot ? Math.round(((dev.Mobile || 0) / devTot) * 100) : 0;
+
+    $('vTotal').textContent = Number(data.totalHistorico || 0).toLocaleString('es-AR');
+    $('vHoy').textContent = Number(data.visitasHoy || 0).toLocaleString('es-AR');
+    $('v7').textContent = Number(data.ultimos7Dias || 0).toLocaleString('es-AR');
+    $('vMob').innerHTML = `${mobPct}% <span style="font-size:13px;color:var(--muted)">móvil</span>`;
+
+    // Barras por SaaS
+    const byLanding = data.byLanding || {};
+    const hoyMap = data.byLandingHoy || {};
+    const sorted = Object.entries(byLanding).sort((a, b) => (b[1].total || 0) - (a[1].total || 0));
+    const maxL = sorted.length ? Math.max(1, sorted[0][1].total || 1) : 1;
+    $('saasBars').innerHTML = sorted.length ? sorted.map(([name, st]) => {
+      const hoyL = hoyMap[name] || 0;
+      const pct = Math.round(((st.total || 0) / maxL) * 100);
+      return `<div class="srow">
+        <div class="srow-top">
+          <strong>${esc(name)}</strong>
+          <span class="mono"><b>${st.total || 0}</b> <small style="color:var(--green)">(+${hoyL} hoy)</small></span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="srow-sub">📱 ${st.Mobile || 0} · 💻 ${st.Desktop || 0} · Última: ${esc(st.lastAt || '—')}</div>
+      </div>`;
+    }).join('') : '<p class="muted">Sin visitas todavía.</p>';
+
+    // Top ciudades
+    const cities = Object.entries(data.byCity || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    $('topCities').innerHTML = cities.length
+      ? cities.map(([c, n]) => `<div class="geo-row"><span>${esc(c)}</span><strong class="mono">${n}</strong></div>`).join('')
+      : '<p class="muted">Sin datos de ubicación todavía.</p>';
+
+    // Chart 14 días
+    const last14 = Array.isArray(data.last14) ? data.last14 : [];
+    const maxD = Math.max(1, ...last14.map(d => d.total || 0));
+    $('chart14').innerHTML = last14.map(d => {
+      const h = Math.max(6, Math.round(((d.total || 0) / maxD) * 100));
+      return `<div class="cbar" title="${esc(d.iso)}: ${d.total} visitas">
+        <div class="cbar-val">${d.total || ''}</div>
+        <div class="cbar-col" style="height:${h}%"></div>
+        <div class="cbar-lbl">${esc(d.label)}</div>
+      </div>`;
+    }).join('');
+
+    // Últimas 25 visitas
+    const recent = (data.recent || []).slice(0, 25);
+    $('recentTbody').innerHTML = recent.length ? recent.map(r => `<tr>
+      <td class="mono">${esc(r.fecha)}</td>
+      <td><span class="tag">${esc(r.landing)}</span></td>
+      <td>${esc(r.ciudad)}, ${esc(r.pais)}</td>
+      <td>${r.dispositivo === 'Mobile' ? '📱' : '💻'} ${esc(r.dispositivo)}</td>
+      <td class="url-cell" title="${esc(r.pagina)}">${esc(String(r.pagina || '').replace(/^https?:\/\//, ''))}</td>
+    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Esperando visitas...</td></tr>';
+
+    if (!silent) toast('Visitas actualizadas');
+  }
+
+  async function enterApp(key, remember) {
+    panelKey = key.trim();
+    await loadStats(true);
+    if (remember) localStorage.setItem(KEY_STORAGE, panelKey);
+    else sessionStorage.setItem(KEY_STORAGE, panelKey);
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => loadStats(true).catch(() => {}), 60000);
+  }
+
+  $('loginForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = $('loginErr');
+    err.classList.add('hidden');
+    try {
+      await enterApp($('inPanelKey').value, $('chkRemember').checked);
+    } catch (e) {
+      err.textContent = e.message || 'No se pudo conectar';
+      err.classList.remove('hidden');
+    }
+  });
+
+  $('btnRefresh').addEventListener('click', () => {
+    loadStats(false).catch(e => toast(e.message, 'err'));
+    if (!$('tab-claves').classList.contains('hidden') && $('fiscoSecret').value.trim()) loadFiscoUsers();
+  });
+
+  $('btnLock').addEventListener('click', () => {
+    localStorage.removeItem(KEY_STORAGE);
+    sessionStorage.removeItem(KEY_STORAGE);
+    ['br', 'es', 'ar'].forEach(c => localStorage.removeItem(FISCO_KEY_PREFIX + c));
+    clearInterval(autoTimer);
+    panelKey = '';
+    $('inPanelKey').value = '';
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    toast('Sesión cerrada en este dispositivo');
+  });
+
+  // Main tab switching
+  document.querySelectorAll('.ntab').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.ntab').forEach(b => b.classList.toggle('active', b === btn));
+    ['visitas', 'claves', 'saas'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== btn.dataset.tab));
+  }));
+
+  // Claves FiscoIA (BR / ES / AR)
+  function renderFiscoTable() {
+    const q = ($('fSearch').value || '').trim().toLowerCase();
+    const list = fiscoUsers.filter(u => !q || `${u.email||''} ${u.nombre||''} ${u.plan||''} ${u.codigoAcceso||''}`.toLowerCase().includes(q));
+    $('fCount').textContent = `${list.length} de ${fiscoUsers.length}`;
+    if (!list.length) {
+      $('fTbody').innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">Sin resultados.</td></tr>';
+      return;
+    }
+    $('fTbody').innerHTML = list.map(u => {
+      const p = String(u.plan || '').toLowerCase();
+      const cls = !u.acceso ? 'tag-red' : (p === 'trial' || p === 'gratis' ? 'tag-gold' : '');
       return `<tr>
-        <td><strong>${esc(u.nombre || '—')}</strong><div class="mono" style="color:var(--dim)">${esc(u.email)}</div></td>
-        <td>${badge}</td>
+        <td><strong>${esc(u.nombre || '—')}</strong><div class="mono muted">${esc(u.email)}</div></td>
+        <td><span class="tag ${cls}">${esc((u.plan || 'inactivo').toUpperCase())}</span></td>
         <td class="mono">${esc(u.codigoAcceso || '—')}</td>
         <td class="mono">${esc(u.fechaVencimiento || 'Sin venc.')}</td>
-        <td class="mono">${esc(u.consultasUsadas ?? 0)} / ${esc(u.limiteConsultas ?? '∞')}</td>
-        <td>
-          <button class="btn btn-sm" onclick="window.__fillUser('${esc(u.email)}','${esc(u.nombre||'')}','${esc(u.plan||'mensual')}')">Editar</button>
-        </td>
+        <td><button class="btn btn-sm" type="button" onclick="window.__pickFisco('${esc(u.email)}','${esc(u.nombre||'')}','${esc(p)}')">Editar</button></td>
       </tr>`;
     }).join('');
   }
 
-  window.__fillUser = (email, nombre, plan) => {
-    $('fEmail').value = email;
-    $('fNombre').value = nombre;
-    if (['mensual','trimestral','anual','estudio','trial','fundador'].includes(plan)) $('fPlan').value = plan;
-    $('fEmail').focus();
+  window.__pickFisco = (email, nombre, plan) => {
+    $('aEmail').value = email;
+    $('aNombre').value = nombre;
+    if (['mensual','trimestral','anual','estudio','trial','fundador'].includes(plan)) $('aPlan').value = plan;
+    $('aEmail').focus();
   };
 
-  async function loadUsers() {
-    const cfg = SAAS_CFG[activeSaas];
-    $('connStatus').textContent = 'Cargando...';
-    $('connStatus').className = 'status-pill';
+  async function callFisco(payload) {
+    const cfg = FISCO[country];
+    const sec = ($('fiscoSecret').value || '').trim();
+    if (!sec) throw new Error('Ingresá tu clave Admin de FiscoIA');
+    localStorage.setItem(FISCO_KEY_PREFIX + country, sec);
+    const r = await fetch(cfg.ep, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-secret': sec },
+      body: JSON.stringify(payload)
+    });
+    const txt = await r.text();
+    let d = {};
+    try { d = JSON.parse(txt); } catch { d = { ok: false, error: txt || `HTTP ${r.status}` }; }
+    if (!r.ok || d.ok === false) throw new Error(d.error || d.mensaje || `HTTP ${r.status}`);
+    return d;
+  }
+
+  async function loadFiscoUsers() {
+    const cfg = FISCO[country];
+    $('fiscoStatus').textContent = 'Cargando...';
     try {
-      const data = await apiCall({ accion: 'listar' });
-      users = Array.isArray(data.usuarios) ? data.usuarios : [];
-      const k = data.kpis || {};
-      $('kTotal').textContent = k.total ?? users.length;
-      $('kPagos').textContent = k.activosPagos ?? users.filter(u => u.acceso && !['trial','gratis'].includes(String(u.plan||'').toLowerCase())).length;
-      $('kTrial').textContent = k.enTrial ?? users.filter(u => u.acceso && ['trial','gratis'].includes(String(u.plan||'').toLowerCase())).length;
-      $('kCerrar').textContent = k.trialPorCerrar ?? 0;
-      $('kCupo').textContent = k.cupoAlto80 ?? 0;
-      $('kVencidos').textContent = k.vencidos ?? users.filter(u => !u.acceso).length;
+      const d = await callFisco({ accion: 'listar' });
+      fiscoUsers = Array.isArray(d.usuarios) ? d.usuarios : [];
+      const k = d.kpis || {};
+      $('fTotal').textContent = k.total ?? fiscoUsers.length;
+      $('fPagos').textContent = k.activosPagos ?? fiscoUsers.filter(u => u.acceso && !['trial','gratis'].includes(String(u.plan||'').toLowerCase())).length;
+      $('fTrial').textContent = k.enTrial ?? fiscoUsers.filter(u => u.acceso && ['trial','gratis'].includes(String(u.plan||'').toLowerCase())).length;
       let mrr = 0;
-      for (const u of users) {
-        if (!u.acceso) continue;
-        const p = String(u.plan || '').toLowerCase();
-        mrr += cfg.prices[p] || 0;
-      }
-      $('kMrr').textContent = `${cfg.currency} ${Math.round(mrr).toLocaleString(cfg.locale)}`;
-      $('connStatus').textContent = `Conectado (${users.length})`;
-      $('connStatus').className = 'status-pill ok';
-      renderUsers();
-      toast(`${cfg.name}: ${users.length} usuarios cargados`);
+      for (const u of fiscoUsers) { if (u.acceso) mrr += cfg.p[String(u.plan||'').toLowerCase()] || 0; }
+      $('fMrr').textContent = `${cfg.cur} ${Math.round(mrr).toLocaleString(cfg.loc)}`;
+      $('fiscoStatus').textContent = `Conectado (${fiscoUsers.length})`;
+      renderFiscoTable();
+      toast(`${cfg.name}: ${fiscoUsers.length} usuarios`);
     } catch (e) {
-      $('connStatus').textContent = 'Error / No autorizado';
-      $('connStatus').className = 'status-pill';
+      $('fiscoStatus').textContent = 'Error';
       toast(e.message, 'err');
     }
   }
 
-  function switchTab(saas) {
-    document.querySelectorAll('#saasTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.saas === saas));
-    if (saas === 'all') {
-      $('fiscoPanel').classList.add('hidden');
-      $('allSaasPanel').classList.remove('hidden');
-      return;
-    }
-    activeSaas = saas;
-    const cfg = SAAS_CFG[saas];
-    $('allSaasPanel').classList.add('hidden');
-    $('fiscoPanel').classList.remove('hidden');
-    $('secretSaasLabel').textContent = cfg.name;
-    $('tableSaasTitle').textContent = cfg.name;
-    $('endpointBadge').textContent = cfg.endpointName;
-    $('secretInput').value = sessionStorage.getItem(cfg.sessionKey) || '';
-    users = [];
-    renderUsers();
-    $('connStatus').textContent = $('secretInput').value ? 'Listo para conectar' : 'Sin conectar';
-    $('connStatus').className = 'status-pill';
-    if ($('secretInput').value) loadUsers();
+  function selectCountry(c) {
+    country = c;
+    document.querySelectorAll('.cbtn').forEach(b => b.classList.toggle('active', b.dataset.country === c));
+    $('fTitle').textContent = FISCO[c].name;
+    const saved = localStorage.getItem(FISCO_KEY_PREFIX + c) || '';
+    $('fiscoSecret').value = saved;
+    fiscoUsers = [];
+    renderFiscoTable();
+    $('fiscoStatus').textContent = saved ? 'Clave guardada' : 'Ingresá clave';
+    if (saved) loadFiscoUsers();
   }
 
-  document.querySelectorAll('#saasTabs .tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.saas)));
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-    c.classList.add('active');
-    filter = c.dataset.filter;
-    renderUsers();
-  }));
-  $('searchInput').addEventListener('input', renderUsers);
-  $('btnConnect').addEventListener('click', loadUsers);
-  $('btnReload').addEventListener('click', () => { if (!$('fiscoPanel').classList.contains('hidden')) loadUsers(); });
-  $('btnLogout').addEventListener('click', () => {
-    sessionStorage.removeItem(SAAS_CFG[activeSaas].sessionKey);
-    $('secretInput').value = '';
-    users = [];
-    renderUsers();
-    $('connStatus').textContent = 'Sesión cerrada';
-    $('connStatus').className = 'status-pill';
-  });
-  $('btnQa').addEventListener('click', async () => {
-    const cfg = SAAS_CFG[activeSaas];
-    toast(`Ejecutando Robot QA de ${cfg.name}...`);
+  document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => selectCountry(b.dataset.country)));
+  $('btnLoadUsers').addEventListener('click', loadFiscoUsers);
+  $('fSearch').addEventListener('input', renderFiscoTable);
+  $('btnRunQa').addEventListener('click', async () => {
+    const cfg = FISCO[country];
+    toast(`Ejecutando QA ${cfg.name}...`);
     try {
       const r = await fetch(cfg.qa, { method: 'POST' });
-      const t = await r.text();
-      $('actionResult').textContent = t.slice(0, 1500);
-      $('actionResult').classList.remove('hidden');
-      toast(`QA ${cfg.name} finalizado (HTTP ${r.status})`);
+      $('aResult').textContent = (await r.text()).slice(0, 1200);
+      $('aResult').classList.remove('hidden');
+      toast(`QA ${cfg.name} finalizado`);
     } catch (e) { toast(e.message, 'err'); }
   });
-  $('adminForm').addEventListener('submit', async (ev) => {
+  $('fAdminForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     try {
-      const data = await apiCall({
-        accion: $('fAccion').value,
-        email: $('fEmail').value.trim(),
-        nombre: $('fNombre').value.trim(),
-        plan: $('fPlan').value,
-        dias: Number($('fDias').value) || 30,
-        enviarEmail: $('fEnviarEmail').value === 'true'
+      const d = await callFisco({
+        accion: $('aAccion').value,
+        email: $('aEmail').value.trim(),
+        nombre: $('aNombre').value.trim(),
+        plan: $('aPlan').value,
+        dias: Number($('aDias').value) || 30,
+        enviarEmail: $('aMail').value === 'true'
       });
-      $('actionResult').textContent = JSON.stringify(data, null, 2);
-      $('actionResult').classList.remove('hidden');
-      toast('Acción ejecutada correctamente');
-      if ($('fAccion').value !== 'consultar') loadUsers();
+      $('aResult').textContent = JSON.stringify(d, null, 2);
+      $('aResult').classList.remove('hidden');
+      toast('Acción aplicada');
+      if ($('aAccion').value !== 'consultar') loadFiscoUsers();
     } catch (e) { toast(e.message, 'err'); }
   });
 
-  renderDirectory();
-  switchTab('br');
+  // Auto-login: 1) ?k= en URL (lo guarda y limpia URL), 2) localStorage/sessionStorage guardado
+  (async function boot() {
+    selectCountry('br');
+    const qs = new URLSearchParams(location.search);
+    const urlKey = (qs.get('k') || qs.get('key') || '').trim();
+    if (urlKey) {
+      try {
+        await enterApp(urlKey, true);
+        history.replaceState({}, document.title, location.pathname);
+        return;
+      } catch (e) {
+        $('inPanelKey').value = urlKey;
+        $('loginErr').textContent = e.message;
+        $('loginErr').classList.remove('hidden');
+        return;
+      }
+    }
+    const saved = localStorage.getItem(KEY_STORAGE) || sessionStorage.getItem(KEY_STORAGE) || '';
+    if (saved) {
+      try {
+        await enterApp(saved, Boolean(localStorage.getItem(KEY_STORAGE)));
+        return;
+      } catch (_) {
+        localStorage.removeItem(KEY_STORAGE);
+        sessionStorage.removeItem(KEY_STORAGE);
+      }
+    }
+  })();
 })();
 </script>
 </body>

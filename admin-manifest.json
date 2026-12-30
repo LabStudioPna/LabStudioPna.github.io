@@ -1,0 +1,41 @@
+{
+  "id": "./admin-multi-saas.html",
+  "name": "LABStudio Admin — Multi-SaaS",
+  "short_name": "LAB Admin",
+  "description": "Panel de Visitas en Vivo, Claves FiscoIA (AR · ES · BR) y accesos a todas las SaaS de LABStudio.pna.",
+  "start_url": "./admin-multi-saas.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0A110B",
+  "theme_color": "#0A110B",
+  "lang": "es-AR",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
