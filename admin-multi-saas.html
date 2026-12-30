@@ -427,6 +427,17 @@
   </div>
 </div>
 
+<!-- MODAL RESULTADO ROBOT QA -->
+<div id="qaModal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:600px;max-height:85vh;overflow-y:auto">
+    <div class="modal-head">
+      <h3 id="qaModalTitle">🤖 Robot QA</h3>
+      <button class="btn btn-sm" id="btnCloseQa" type="button">✕</button>
+    </div>
+    <div id="qaModalBody" style="font-size:13px;line-height:1.5"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -709,13 +720,80 @@
     } catch (e) { toast(e.message, 'err'); }
   });
 
+  $('btnCloseQa').addEventListener('click', () => $('qaModal').classList.add('hidden'));
+  $('qaModal').addEventListener('click', (e) => { if (e.target.id === 'qaModal') $('qaModal').classList.add('hidden'); });
+
   $('btnRunQa').addEventListener('click', async () => {
     const cfg = COUNTRIES[activeCountry];
-    toast(`Ejecutando QA ${cfg.name}...`);
+    const btn = $('btnRunQa');
+    btn.disabled = true;
+    const origText = btn.textContent;
+    btn.textContent = '⏳ Probando...';
+    $('qaModalTitle').textContent = `🤖 Robot QA · ${cfg.name}`;
+    $('qaModalBody').innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted)">
+      <div style="font-size:26px;margin-bottom:8px">🤖</div>
+      <strong style="color:var(--text)">Ejecutando 11 pruebas en vivo...</strong><br>
+      Verificando web, app PWA, login Google, proxy IA, cobros y clientes virtuales conversando con el Bot 24/7 (~10–25 seg).
+    </div>`;
+    $('qaModal').classList.remove('hidden');
+
     try {
-      const r = await fetch(cfg.qa, { method: 'POST' });
-      toast(r.ok ? `QA ${cfg.name} OK` : `QA respondió HTTP ${r.status}`, r.ok ? 'ok' : 'err');
-    } catch (e) { toast(e.message, 'err'); }
+      const r = await fetch(cfg.qa, {
+        method: 'GET',
+        headers: { 'x-admin-secret': masterKey }
+      });
+      const text = await r.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch (_) { data = { ok: false, error: text.slice(0, 180) || `HTTP ${r.status}` }; }
+
+      if (!r.ok || data.error) {
+        const errMsg = data.error || `HTTP ${r.status}`;
+        $('qaModalBody').innerHTML = `<div style="padding:14px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5">
+          <strong>❌ Error al ejecutar QA:</strong> ${esc(errMsg)}
+        </div>`;
+        toast(`QA error: ${errMsg}`, 'err');
+        return;
+      }
+
+      const items = Array.isArray(data.resultados) ? data.resultados : (Array.isArray(data.checks) ? data.checks : []);
+      const total = data.total ?? items.length;
+      const passed = data.aprobados ?? data.pasadas ?? items.filter(x => x.ok).length;
+      const allOk = Boolean(data.ok ?? (passed === total && total > 0));
+
+      const rows = items.map(it => {
+        const label = it.nombre || it.name || 'Prueba';
+        const det = it.detalle || it.detail || '';
+        const ms = it.ms != null ? `${it.ms} ms` : '';
+        return `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);margin-bottom:6px">
+          <div style="min-width:0">
+            <div style="font-weight:700;color:${it.ok ? 'var(--green)' : '#F87171'}">${it.ok ? '✅' : '❌'} ${esc(label)}</div>
+            ${det ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-word">${esc(det)}</div>` : ''}
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--muted);white-space:nowrap">${esc(ms)}</span>
+        </div>`;
+      }).join('');
+
+      $('qaModalBody').innerHTML = `
+        <div style="padding:12px 14px;border-radius:10px;margin-bottom:12px;background:${allOk ? 'rgba(143,193,94,.12)' : 'rgba(239,68,68,.12)'};border:1px solid ${allOk ? 'rgba(143,193,94,.4)' : 'rgba(239,68,68,.4)'}">
+          <div style="font-weight:800;font-size:15px;color:${allOk ? 'var(--green)' : '#FCA5A5'}">
+            ${allOk ? '✅ Todo funcionando perfecto' : '🚨 Se detectaron fallas'} · ${passed}/${total} pruebas OK
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">
+            ${data.mpInfo ? `💳 ${esc(data.mpInfo)} · ` : ''}${data.emailEnviado ? '📧 Reporte completo enviado a labstudio.pna@gmail.com' : 'Verificación finalizada en tiempo real'}
+          </div>
+        </div>
+        ${rows || '<div class="muted">Sin detalle individual devuelto.</div>'}
+      `;
+      toast(allOk ? `QA ${cfg.name}: ${passed}/${total} OK` : `QA ${cfg.name}: ${total - passed} falla(s)`, allOk ? 'ok' : 'err');
+    } catch (e) {
+      $('qaModalBody').innerHTML = `<div style="padding:14px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5">
+        <strong>❌ Error de red / CORS:</strong> ${esc(e.message)}
+      </div>`;
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
   });
 
   // Navegación
