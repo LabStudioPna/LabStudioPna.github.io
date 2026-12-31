@@ -4,7 +4,7 @@
   "short_name": "LAB Admin",
   "description": "Panel Multi-SaaS, CRM Prospector Nacional 24/7, Claves y Visitas en Vivo de LABStudio.pna.",
   "start_url": "./admin-multi-saas.html?source=pwa",
-  "scope": "./",
+  "scope": "./admin-multi-saas.html",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
