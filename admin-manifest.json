@@ -2,7 +2,7 @@
   "id": "./admin-multi-saas.html",
   "name": "LABStudio Admin — Multi-SaaS",
   "short_name": "LAB Admin",
-  "description": "Panel de Visitas en Vivo, Claves FiscoIA (AR · ES · BR) y accesos a todas las SaaS de LABStudio.pna.",
+  "description": "Panel Multi-SaaS, CRM Prospector Nacional 24/7, Claves y Visitas en Vivo de LABStudio.pna.",
   "start_url": "./admin-multi-saas.html?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -12,6 +12,29 @@
   "theme_color": "#0A110B",
   "lang": "es-AR",
   "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Cola de Leads Hoy",
+      "short_name": "Leads",
+      "description": "Abrir el CRM comercial y mensajes WhatsApp 1-clic",
+      "url": "./admin-multi-saas.html?tab=leads",
+      "icons": [{ "src": "./android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Clientes y Claves",
+      "short_name": "Clientes",
+      "description": "Gestionar claves activas de FiscoIA AR · ES · BR",
+      "url": "./admin-multi-saas.html?tab=clientes",
+      "icons": [{ "src": "./android-chrome-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Visitas en Vivo",
+      "short_name": "Visitas",
+      "description": "Ver tráfico en vivo de todas las SaaS",
+      "url": "./admin-multi-saas.html?tab=visitas",
+      "icons": [{ "src": "./android-chrome-192x192.png", "sizes": "192x192" }]
+    }
+  ],
   "icons": [
     {
       "src": "./android-chrome-192x192.png",

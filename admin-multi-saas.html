@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>LABStudio Admin</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
@@ -237,15 +237,36 @@
   .toast.ok{background:#23441D;color:#D9F99D;border:1px solid var(--green)}
   .toast.err{background:#5C1818;color:#FEE2E2;border:1px solid #EF4444}
 
-  @media(max-width:820px){
+  html,body{overflow-x:clip;max-width:100%}
+  .wrap{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  @media(max-width:900px){
+    .wrap{padding-left:14px;padding-right:14px}
     .kpis{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:1fr}
     .cbar-lbl{font-size:8px}
+    .tab{height:44px;font-size:13.5px}
+    .btn-sm{min-height:36px;padding:0 12px}
   }
   @media(max-width:560px){
-    .tabs{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
+    .tabs{grid-template-columns:repeat(2,1fr);gap:5px}
+    .tab{height:44px;font-size:13px}
     .form-2{grid-template-columns:1fr}
-    .tab{font-size:13px}
+    .kpis{gap:8px}
+    .kpi{padding:12px}
+    .kpi strong{font-size:22px}
+    .card{padding:14px}
+    .lactions{flex-direction:column;align-items:stretch}
+    .lactions-grp{width:100%}
+    .lactions-grp .btn-wa{flex:1 1 100%;min-height:42px;font-size:13.5px}
+    .lactions-grp .btn-sm{flex:1 1 auto;min-height:38px}
+    .lnotes{flex-direction:column;align-items:stretch}
+    .lnotes select,.lnotes input,.lnotes button{width:100%;min-height:38px}
+    .filter-bar input,.filter-bar select{min-width:100%}
+    .install-banner{flex-direction:column;align-items:stretch;text-align:left}
+    .install-banner-btns{display:flex;gap:8px;flex-wrap:wrap}
+    .install-banner-btns .btn{flex:1}
+    .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center}
   }
 </style>
 </head>
@@ -256,7 +277,7 @@
   <div class="login-card">
     <img class="login-logo" src="./android-chrome-192x192.png" alt="LABStudio">
     <h1>LABStudio<em>.pna</em></h1>
-    <p>Todo en uno: Visitas, Clientes y tus 10 SaaS</p>
+    <p>Todo en uno: Visitas, Clientes, Leads 24/7 y tus 10 SaaS</p>
     <form id="loginForm">
       <input id="inKey" type="password" placeholder="Tu clave maestra" required autocomplete="current-password">
       <label class="check-row">
@@ -265,7 +286,8 @@
       </label>
       <button class="btn btn-g btn-full" type="submit">Entrar</button>
     </form>
-    <button id="btnInstallLogin" class="btn btn-gold btn-full" style="margin-top:10px" type="button">📲 Guardar en el escritorio</button>
+    <button id="btnInstallLogin" class="btn btn-gold btn-full" style="margin-top:10px" type="button">📲 Instalar App (PC / iPad / Celular)</button>
+    <a class="btn btn-full" style="margin-top:8px" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip">⬇️ Descargar Instalador (.ZIP)</a>
     <div id="loginErr" class="err-msg hidden"></div>
   </div>
 </section>
@@ -281,6 +303,7 @@
       </div>
     </div>
     <div class="top-btns">
+      <button id="btnInstallHeader" class="btn btn-gold btn-sm" type="button" title="Instalar o descargar en PC, Notebook, iPad o Celular">📲 App</button>
       <button id="btnRefresh" class="btn btn-g btn-icon" type="button" title="Actualizar">🔄</button>
       <button id="btnLock" class="btn btn-icon" type="button" title="Salir y olvidar clave en este equipo">🔒</button>
     </div>
@@ -288,8 +311,11 @@
 
   <!-- Banner de instalación en el escritorio (desaparece solo una vez instalada) -->
   <div id="installBanner" class="install-banner">
-    <span>📲 <strong>Guardala como App</strong> en el escritorio de este dispositivo para abrirla en 1 toque.</span>
-    <button id="btnInstallTop" class="btn btn-gold btn-sm" type="button">Instalar ahora</button>
+    <span>📲 <strong>Instalala como App nativa</strong> en PC, Notebook, iPad o Celular (100% responsiva).</span>
+    <div class="install-banner-btns" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="btnInstallTop" class="btn btn-gold btn-sm" type="button">📲 Instalar 1-clic</button>
+      <a class="btn btn-sm" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip">⬇️ Descargar .ZIP</a>
+    </div>
   </div>
 
   <!-- 4 Pestañas simples -->
@@ -756,19 +782,21 @@
     }
     $('installSteps').innerHTML = isIOS
       ? `<ol>
-          <li>En <strong>Safari</strong>, tocá <strong>Compartir</strong> (cuadrado con flecha hacia arriba ⬆️).</li>
-          <li>Elegí <strong>"Agregar a pantalla de inicio"</strong>.</li>
-          <li>Tocá <strong>Agregar</strong>. Te queda el ícono <strong>LAB Admin</strong> en tu pantalla.</li>
+          <li><strong>iPad / iPhone (Safari):</strong> tocá <strong>Compartir</strong> (cuadrado con flecha ⬆️).</li>
+          <li>Elegí <strong>"Agregar a pantalla de inicio"</strong> y tocá <strong>Agregar</strong>.</li>
+          <li>Te queda el ícono <strong>LAB Admin</strong> en pantalla completa, 100% responsivo vertical y horizontal.</li>
         </ol>`
       : `<ol>
-          <li><strong>PC (Chrome / Edge):</strong> hacé clic en el ícono de instalar (⊕) a la derecha de la barra de direcciones (o menú ⋮ → <em>Instalar página como aplicación</em>).</li>
-          <li><strong>Android:</strong> tocá el menú ⋮ → <em>Instalar aplicación</em> o <em>Agregar a la pantalla principal</em>.</li>
-          <li>Una vez instalada, abrís <strong>LAB Admin</strong> directo desde tu escritorio sin volver a loguearte.</li>
-        </ol>`;
+          <li><strong>PC / Notebook (Chrome o Edge):</strong> tocá el ícono instalar (⊕) en la barra de direcciones, o descargá el paquete <strong>.ZIP</strong> abajo y ejecutá <code>Instalar-en-Windows.bat</code> / <code>Abrir-en-Mac.command</code>.</li>
+          <li><strong>Android (Chrome):</strong> menú ⋮ → <em>Instalar aplicación</em> (incluye accesos directos a <strong>Leads</strong> y <strong>Clientes</strong>).</li>
+          <li><strong>iPad / iPhone (Safari):</strong> Compartir ⬆️ → <em>Agregar a pantalla de inicio</em>.</li>
+        </ol>
+        <a class="btn btn-gold btn-full" style="margin-bottom:10px" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip">⬇️ Descargar Paquete Instalador (.ZIP)</a>`;
     $('installModal').classList.remove('hidden');
   }
   $('btnInstallTop').addEventListener('click', triggerInstall);
   $('btnInstallLogin').addEventListener('click', triggerInstall);
+  $('btnInstallHeader').addEventListener('click', triggerInstall);
   $('btnCloseInstall').addEventListener('click', () => $('installModal').classList.add('hidden'));
   $('btnOkInstall').addEventListener('click', () => $('installModal').classList.add('hidden'));
   $('installModal').addEventListener('click', (e) => { if (e.target.id === 'installModal') $('installModal').classList.add('hidden'); });
@@ -1458,6 +1486,15 @@
     toast('Sesión cerrada');
   });
 
+  function selectTab(tabName) {
+    if (!['visitas', 'clientes', 'leads', 'apps'].includes(tabName)) return;
+    activeTab = tabName;
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tabName));
+    ['visitas', 'clientes', 'leads', 'apps'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
+    if (activeTab === 'clientes' && usersLoadedFor !== activeCountry) loadClientes(true);
+    if (activeTab === 'leads' && !leadsLoaded) loadLeads(false);
+  }
+
   async function enter(key, remember) {
     masterKey = key.trim();
     await loadVisitas(true);
@@ -1465,7 +1502,9 @@
     else sessionStorage.setItem(STORAGE_KEY, masterKey);
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
-    loadLeads(true).catch(() => {});
+    const reqTab = new URLSearchParams(location.search).get('tab');
+    if (reqTab) selectTab(reqTab);
+    else loadLeads(true).catch(() => {});
     clearInterval(autoTimer);
     autoTimer = setInterval(() => loadVisitas(true).catch(() => {}), 60000);
   }
