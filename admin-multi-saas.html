@@ -112,9 +112,9 @@
   }
   .install-banner span{font-size:13.5px;color:#F7ECC4}
 
-  /* 3 Pestañas limpias */
+  /* 4 Pestañas limpias */
   .tabs{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px;
     padding:5px;border-radius:14px;background:rgba(20,33,21,.68);border:1px solid var(--border);
   }
   .tab{
@@ -124,6 +124,7 @@
   }
   .tab:hover{color:var(--text)}
   .tab.active{background:var(--green-btn);border-color:var(--green);color:#fff}
+  .badge-pill{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:#0A110B;font-size:11px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
   /* KPIs & Cards */
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -160,6 +161,7 @@
   .tag{display:inline-block;padding:2px 8px;border-radius:99px;background:rgba(143,193,94,.18);border:1px solid rgba(143,193,94,.35);color:#C4EA9B;font-weight:700;font-size:11.5px}
   .tag-gold{background:rgba(232,194,74,.18);border-color:rgba(232,194,74,.4);color:#F7DC7E}
   .tag-red{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.38);color:#FCA5A5}
+  .tag-blue{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.4);color:#7DD3FC}
   .url-cell{max-width:250px;overflow:hidden;text-overflow:ellipsis;color:#9FB094}
 
   /* Clientes */
@@ -173,9 +175,44 @@
   .cbtn img{width:20px;height:20px;border-radius:5px}
   .cbtn.active{background:rgba(143,193,94,.2);border-color:var(--green);color:#fff}
   .filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-  .filter-bar input{flex:1;min-width:190px;padding:9px 12px}
+  .filter-bar input,.filter-bar select{flex:1;min-width:150px;padding:9px 12px}
   .chip{padding:6px 11px;border-radius:99px;border:1px solid var(--border);background:rgba(10,17,11,.7);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
   .chip.active{background:rgba(143,193,94,.2);border-color:var(--green);color:#D9F99D}
+
+  /* CRM Leads Prospector */
+  .antispam-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:11px 14px;border-radius:12px;margin-bottom:14px;
+    background:rgba(20,33,21,.75);border:1px solid var(--border);font-size:12.5px;
+  }
+  .antispam-ok{border-color:rgba(143,193,94,.4)}
+  .antispam-warn{border-color:rgba(232,194,74,.5);background:rgba(232,194,74,.08)}
+  .antispam-high{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.1)}
+  .leads-list{display:grid;gap:12px}
+  .lcard{
+    padding:15px;border-radius:14px;background:rgba(12,20,13,.88);border:1px solid var(--border);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .lcard.urgent{border-color:rgba(232,194,74,.45)}
+  .lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .ltitle{font-size:15px;font-weight:700;color:#FBF8F0}
+  .lmeta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+  .ltags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .lmsg-box{
+    width:100%;min-height:74px;padding:10px 12px;border-radius:10px;resize:vertical;
+    border:1px solid var(--border2);background:rgba(10,17,11,.92);color:#E8EFE2;
+    font-family:inherit;font-size:13px;line-height:1.45;outline:none;
+  }
+  .lmsg-box:focus{border-color:var(--green)}
+  .lactions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .lactions-grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .btn-wa{background:#1D7A43;border-color:#25D366;color:#fff}
+  .btn-wa:hover{filter:brightness(1.1)}
+  .lnotes{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .lnotes input{flex:1;min-width:180px;padding:7px 10px;font-size:12.5px}
+  .lnotes select{width:auto;padding:7px 10px;font-size:12.5px}
+  .speech-block{padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:10px;font-size:13px;line-height:1.55}
+  .speech-block strong{color:var(--gold);display:block;margin-bottom:4px}
 
   /* Mis 10 Apps */
   .apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
@@ -188,7 +225,7 @@
 
   /* Modales */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:999}
-  .modal-card{width:100%;max-width:430px;background:var(--solid);border:1px solid var(--border2);border-radius:18px;padding:22px;max-height:92vh;overflow-y:auto}
+  .modal-card{width:100%;max-width:460px;background:var(--solid);border:1px solid var(--border2);border-radius:18px;padding:22px;max-height:92vh;overflow-y:auto}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .modal-head h3{font-size:17px;color:var(--gold)}
   .field{margin-bottom:11px}
@@ -205,7 +242,8 @@
     .grid{grid-template-columns:1fr}
     .cbar-lbl{font-size:8px}
   }
-  @media(max-width:520px){
+  @media(max-width:560px){
+    .tabs{grid-template-columns:repeat(2,1fr)}
     .form-2{grid-template-columns:1fr}
     .tab{font-size:13px}
   }
@@ -254,10 +292,11 @@
     <button id="btnInstallTop" class="btn btn-gold btn-sm" type="button">Instalar ahora</button>
   </div>
 
-  <!-- 3 Pestañas simples -->
+  <!-- 4 Pestañas simples -->
   <nav class="tabs">
     <button class="tab active" data-tab="visitas" type="button">📊 Visitas</button>
     <button class="tab" data-tab="clientes" type="button">🔑 Clientes</button>
+    <button class="tab" data-tab="leads" type="button">🎯 Leads <span id="leadsBadge" class="badge-pill hidden">0</span></button>
     <button class="tab" data-tab="apps" type="button">🚀 Mis Apps</button>
   </nav>
 
@@ -348,7 +387,68 @@
     </div>
   </section>
 
-  <!-- 3. MIS 10 APPS -->
+  <!-- 3. LEADS / CRM PROSPECTOR NACIONAL (SOLO 4 SAAS ACTIVAS + SPONSORS B2B) -->
+  <section id="tab-leads" class="hidden">
+    <div class="cli-bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="btnOpenSearchLead" class="btn btn-g" type="button">🔍 Buscar Leads Ahora</button>
+        <button id="btnOpenNewLead" class="btn" type="button">＋ Lead Manual</button>
+        <button id="btnOpenSpeech" class="btn btn-gold" type="button">📖 Speech de Ventas</button>
+      </div>
+      <span class="muted mono" id="lCoverage">Cobertura AR: —</span>
+    </div>
+
+    <div id="antiSpamBar" class="antispam-bar antispam-ok">
+      <span>🛡️ <strong>Ritmo Anti-Spam WhatsApp:</strong> <span id="lSentToday">0</span> / 25 recomendados hoy · 100% envío manual 1-clic (cero bots que baneen tu línea)</span>
+      <span class="muted" id="lQueueInfo">Solo CampoIA · ConstructorIA · FiscoIA · ComercioIA</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>Cola de Hoy</small><strong id="lKpiHoy" style="color:var(--gold)">—</strong></div>
+      <div class="kpi"><small>Contactados</small><strong id="lKpiContactados">—</strong></div>
+      <div class="kpi"><small>Respuestas / Trial</small><strong id="lKpiResp" style="color:var(--green)">—</strong></div>
+      <div class="kpi"><small>Conversión</small><strong id="lKpiConv">—</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Pipeline Comercial Argentina</span>
+        <span class="muted mono" id="lCount">Cargando...</span>
+      </h2>
+      <div class="filter-bar">
+        <button class="chip lchip active" data-lf="hoy" type="button">🔥 Cola de Hoy</button>
+        <button class="chip lchip" data-lf="nuevo" type="button">🆕 Nuevos</button>
+        <button class="chip lchip" data-lf="seguimiento" type="button">⏰ Día 3 / Día 7</button>
+        <button class="chip lchip" data-lf="respondio" type="button">💬 En charla / Trial</button>
+        <button class="chip lchip" data-lf="cliente" type="button">✅ Clientes</button>
+        <button class="chip lchip" data-lf="todos" type="button">Todos</button>
+        <button class="chip lchip" data-lf="entrantes" type="button">📩 Entrantes Bot WA</button>
+      </div>
+      <div class="filter-bar">
+        <input id="lSearch" type="search" placeholder="Buscar empresa, ciudad, rubro o teléfono...">
+        <select id="lFilterSaas">
+          <option value="">Todas las SaaS (4)</option>
+          <option value="CampoIA">🌾 CampoIA</option>
+          <option value="ConstructorIA">🏗️ ConstructorIA</option>
+          <option value="FiscoIA">🧾 FiscoIA</option>
+          <option value="ComercioIA">🏪 ComercioIA</option>
+        </select>
+        <select id="lFilterTipo">
+          <option value="">Cliente + Sponsor</option>
+          <option value="cliente_saas">Cliente SaaS</option>
+          <option value="sponsor_b2b">⭐ Sponsor B2B</option>
+        </select>
+        <select id="lFilterProv">
+          <option value="">Todas las provincias</option>
+        </select>
+      </div>
+      <div id="leadsContainer" class="leads-list">
+        <p class="muted" style="text-align:center;padding:24px">Cargando leads del prospector...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MIS 10 APPS -->
   <section id="tab-apps" class="hidden">
     <div class="card">
       <h2>
@@ -435,6 +535,150 @@
       <button class="btn btn-sm" id="btnCloseQa" type="button">✕</button>
     </div>
     <div id="qaModalBody" style="font-size:13px;line-height:1.5"></div>
+  </div>
+</div>
+
+<!-- MODAL BUSCAR LEADS AHORA (TODA ARGENTINA · GRATIS) -->
+<div id="searchLeadModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🔍 Buscar Leads en Argentina</h3>
+      <button class="btn btn-sm" id="btnCloseSearchLead" type="button">✕</button>
+    </div>
+    <form id="searchLeadForm">
+      <div class="field">
+        <label>Ciudad (dejá vacío para rotación automática nacional)</label>
+        <input id="slCiudad" type="text" placeholder="Ej: Paraná, Rosario, Córdoba, Mendoza, Ushuaia...">
+      </div>
+      <div class="field">
+        <label>Provincia (opcional)</label>
+        <input id="slProvincia" type="text" placeholder="Ej: Entre Ríos, Santa Fe, Buenos Aires...">
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label>SaaS (solo las 4 listas)</label>
+          <select id="slSaas">
+            <option value="">Rotación automática (4)</option>
+            <option value="CampoIA">🌾 CampoIA</option>
+            <option value="ConstructorIA">🏗️ ConstructorIA</option>
+            <option value="FiscoIA">🧾 FiscoIA</option>
+            <option value="ComercioIA">🏪 ComercioIA</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tipo de contacto</label>
+          <select id="slTipo">
+            <option value="">Automático</option>
+            <option value="cliente_saas">Cliente SaaS</option>
+            <option value="sponsor_b2b">⭐ Sponsor B2B</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Cantidad máxima con WhatsApp verificado (1–30)</label>
+        <input id="slLimite" type="number" value="10" min="1" max="30">
+      </div>
+      <p class="muted" style="margin-bottom:12px">Fuente 100% gratuita (OpenStreetMap + enriquecimiento web público) + redacción IA Claude. Puede demorar 15–45 segundos.</p>
+      <button id="btnSubmitSearchLead" class="btn btn-g btn-full" type="submit">🚀 Iniciar Prospección</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL ALTA MANUAL DE LEAD -->
+<div id="newLeadModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>＋ Cargar Lead / Sponsor Manual</h3>
+      <button class="btn btn-sm" id="btnCloseNewLead" type="button">✕</button>
+    </div>
+    <form id="newLeadForm">
+      <div class="field">
+        <label>Empresa / Estudio / Comercio</label>
+        <input id="nlEmpresa" type="text" required placeholder="Ej: Corralón El Litoral">
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label>WhatsApp (AR)</label>
+          <input id="nlWhatsapp" type="text" required placeholder="343 5123456 o +549...">
+        </div>
+        <div class="field">
+          <label>Email (opcional)</label>
+          <input id="nlEmail" type="email" placeholder="ventas@empresa.com.ar">
+        </div>
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label>Ciudad</label>
+          <input id="nlCiudad" type="text" value="Paraná" required>
+        </div>
+        <div class="field">
+          <label>Provincia</label>
+          <input id="nlProvincia" type="text" value="Entre Ríos" required>
+        </div>
+      </div>
+      <div class="form-2">
+        <div class="field">
+          <label>SaaS</label>
+          <select id="nlSaas">
+            <option value="ConstructorIA">🏗️ ConstructorIA</option>
+            <option value="CampoIA">🌾 CampoIA</option>
+            <option value="FiscoIA">🧾 FiscoIA</option>
+            <option value="ComercioIA">🏪 ComercioIA</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="nlTipo">
+            <option value="cliente_saas">Cliente SaaS</option>
+            <option value="sponsor_b2b">⭐ Sponsor B2B</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Notas / Contexto para la IA</label>
+        <input id="nlNotas" type="text" placeholder="Ej: Lo vi en Instagram, vende aberturas y cemento">
+      </div>
+      <button id="btnSubmitNewLead" class="btn btn-g btn-full" type="submit">✨ Guardar y Redactar con Claude</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL GUIA / SPEECH DE VENTAS -->
+<div id="speechModal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:620px">
+    <div class="modal-head">
+      <h3>📖 Speech de Ventas & Regla Anti-Spam</h3>
+      <button class="btn btn-sm" id="btnCloseSpeech" type="button">✕</button>
+    </div>
+    <div class="speech-block">
+      <strong>🛡️ Regla de Oro Anti-Spam (para cuidar tu número)</strong>
+      Enviá entre <strong>15 y 25 primeros contactos por día</strong> (en 2 tandas: mañana y tarde). NUNCA mandes links en el primer mensaje ni textos largos: entrá siempre con el <em>gancho gratuito</em> y pedí permiso ("¿Te paso el link?"). Si alguien dice que no, tocalo como <strong>🚫 No contactar</strong> y el sistema nunca más lo trae.
+    </div>
+    <div class="speech-block">
+      <strong>🏗️ ConstructorIA (Arquitectos · Constructoras · MMO · Corralones Sponsor)</strong>
+      <em>Cliente:</em> "Tenemos el Índice ConstructorIA gratuito con +2.211 materiales, costo m² tipo Cifras y escala UOCRA al día. Entrás sin tarjeta 5 días gratis para armar cómputos y presupuestos PDF con tu logo."<br>
+      <em>Sponsor Corralón:</em> "Sumamos 1 corralón referente por ciudad para que arquitectos y obras locales vean tus precios y contacto directo dentro de la app."
+    </div>
+    <div class="speech-block">
+      <strong>🌾 CampoIA (Productores · Agrónomos · Contratistas · Agronomías Sponsor)</strong>
+      <em>Cliente:</em> "Tenés mapa satelital Sentinel-2 (NDVI/NDMI) gratis, Pizarra BCR, +1.017 agroinsumos, FACMA y Margen Bruto desde el celu (5 días gratis sin tarjeta)."<br>
+      <em>Sponsor Agronomía/Concesionario:</em> "Presencia exclusiva en tu zona frente a productores y contratistas que consultan insumos y márgenes todos los días."
+    </div>
+    <div class="speech-block">
+      <strong>🧾 FiscoIA AR (Estudios Contables · Contadores)</strong>
+      "Asistente impositivo IA para ARCA, IVA Digital, Monotributo y alertas normativas. Proxy cero-logs (no guarda facturas de tus clientes). Probás 5 días gratis entrando en 1 clic con Google, sin tarjeta."
+    </div>
+    <div class="speech-block">
+      <strong>🏪 ComercioIA (Almacenes · Kioscos · Ferreterías · Minimarkets)</strong>
+      "POS + caja + stock + lector de códigos de barras con la cámara de tu propio celular (funciona incluso sin internet). 5 días gratis sin tarjeta y sin comprar lectores caros."
+    </div>
+    <div class="speech-block">
+      <strong>🎯 Cuando te responden "Sí, pasame el link":</strong>
+      1) Mandás el link directo de la app (entran en 1 clic con Google, 5 días gratis).<br>
+      2) A las 48 hs preguntás: <em>"¿Pudiste entrar y probarlo? Si querés te muestro en 3 minutos cómo sacarle el jugo."</em><br>
+      3) Cierre en pesos por Mercado Pago directo desde la app (sin fricción).
+    </div>
+    <button class="btn btn-g btn-full" id="btnOkSpeech" type="button">Listo, ¡a vender!</button>
   </div>
 </div>
 
@@ -796,12 +1040,390 @@
     }
   });
 
+  // =========================================================================
+  // 3. CRM / PROSPECTOR NACIONAL (SOLO CampoIA · ConstructorIA · FiscoIA · ComercioIA)
+  // =========================================================================
+  const PROSPECTOR_EP = `${BASE}/labstudio-prospector-api`;
+  const SAAS_ICON = { CampoIA: '🌾', ConstructorIA: '🏗️', FiscoIA: '🧾', ComercioIA: '🏪' };
+  const ESTADO_LABEL = {
+    nuevo: ['🆕 Nuevo', 'tag'],
+    contactado: ['📤 Contactado', 'tag-blue'],
+    seguimiento_d3: ['⏰ Seguimiento Día 3', 'tag-gold'],
+    contactado_d3: ['📤 D3 enviado', 'tag-blue'],
+    seguimiento_d7: ['🚨 Último toque Día 7', 'tag-red'],
+    contactado_d7: ['✓ Secuencia cerrada', 'tag-blue'],
+    respondio: ['💬 Respondió', 'tag'],
+    trial: ['🚀 En Trial 5d', 'tag-gold'],
+    cliente: ['✅ Cliente', 'tag'],
+    descartado: ['🚫 No contactar', 'tag-red']
+  };
+
+  let leadsData = [];
+  let entrantesData = [];
+  let leadsKpis = null;
+  let leadsLoaded = false;
+  let leadFilterTab = 'hoy';
+
+  function safeHttpUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    const full = /^https?:\/\//i.test(s) ? s : 'https://' + s;
+    try {
+      const p = new URL(full);
+      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+    } catch (_) { return ''; }
+  }
+
+  function msgFieldForLead(l) {
+    if (l.estado === 'seguimiento_d3') return 'mensajeD3';
+    if (l.estado === 'seguimiento_d7') return 'mensajeD7';
+    return 'mensajeInicial';
+  }
+
+  async function apiLeads(method, payload = null) {
+    const opts = {
+      method,
+      headers: { 'x-admin-secret': masterKey }
+    };
+    if (method === 'POST') {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(payload || {});
+    }
+    const r = await fetch(PROSPECTOR_EP, opts);
+    const txt = await r.text();
+    let d = {};
+    try { d = JSON.parse(txt); } catch (_) { d = { ok: false, error: txt.slice(0, 180) || `HTTP ${r.status}` }; }
+    if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`);
+    return d;
+  }
+
+  async function loadLeads(silent = false) {
+    if (!silent) {
+      $('leadsContainer').innerHTML = '<p class="muted" style="text-align:center;padding:24px">Actualizando CRM...</p>';
+    }
+    try {
+      const d = await apiLeads('GET');
+      leadsData = Array.isArray(d.leads) ? d.leads : [];
+      entrantesData = Array.isArray(d.entrantes) ? d.entrantes : [];
+      leadsKpis = d.kpis || {};
+      leadsLoaded = true;
+
+      // Badge en la pestaña
+      const pend = Number(leadsKpis.pendientesHoy || 0);
+      const badge = $('leadsBadge');
+      badge.textContent = pend;
+      badge.classList.toggle('hidden', pend <= 0);
+
+      // KPIs
+      $('lKpiHoy').textContent = `${pend} (${leadsKpis.nuevos || 0}N · ${(leadsKpis.d3 || 0) + (leadsKpis.d7 || 0)}S)`;
+      $('lKpiContactados').textContent = `${leadsKpis.contactados || 0}`;
+      $('lKpiResp').textContent = `${(leadsKpis.respondieron || 0) + (leadsKpis.trials || 0)}`;
+      $('lKpiConv').textContent = `${leadsKpis.tasaRespuesta || 0}% / ${leadsKpis.tasaConversion || 0}%`;
+      $('lCoverage').textContent = `Cobertura AR: ${leadsKpis.provinciasConLeads || 0}/${leadsKpis.provinciasEnCola || 24} prov. · ${leadsKpis.lotesEjecutados || 0}/${leadsKpis.lotesTotales || 0} lotes`;
+
+      // Semáforo anti-spam diario
+      const sentToday = Number(leadsKpis.contactadosHoy || 0);
+      $('lSentToday').textContent = sentToday;
+      const bar = $('antiSpamBar');
+      bar.className = 'antispam-bar ' + (sentToday > 25 ? 'antispam-high' : (sentToday >= 20 ? 'antispam-warn' : 'antispam-ok'));
+
+      // Poblar selector de provincias presentes
+      const curProv = $('lFilterProv').value;
+      const provs = [...new Set(leadsData.map(l => l.provincia).filter(Boolean))].sort();
+      $('lFilterProv').innerHTML = '<option value="">Todas las provincias</option>' +
+        provs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      if (provs.includes(curProv)) $('lFilterProv').value = curProv;
+
+      renderLeads();
+      if (!silent) toast('CRM de Leads actualizado');
+    } catch (e) {
+      if (!silent) {
+        $('leadsContainer').innerHTML = `<p class="err-msg" style="text-align:center;padding:20px">${esc(e.message)}</p>`;
+        toast(e.message, 'err');
+      }
+    }
+  }
+
+  function renderLeads() {
+    const box = $('leadsContainer');
+    if (leadFilterTab === 'entrantes') {
+      $('lCount').textContent = `${entrantesData.length} entrantes WhatsApp`;
+      if (!entrantesData.length) {
+        box.innerHTML = '<p class="muted" style="text-align:center;padding:22px">Sin leads entrantes del bot WhatsApp todavía.</p>';
+        return;
+      }
+      box.innerHTML = entrantesData.map(e => {
+        const wa = String(e.telefono || '').replace(/\D/g, '');
+        return `<div class="lcard">
+          <div class="lhead">
+            <div>
+              <div class="ltitle">${esc(e.nombre || 'Lead WhatsApp')}</div>
+              <div class="lmeta"><span>📱 ${esc(e.telefono || '—')}</span><span>📅 ${esc(String(e.fecha || '').slice(0, 16))}</span></div>
+            </div>
+            <div class="ltags">
+              <span class="tag">${esc(e.producto || 'LABStudio')}</span>
+              ${e.calificacion ? `<span class="tag tag-gold">${esc(e.calificacion)}</span>` : ''}
+            </div>
+          </div>
+          <div style="font-size:13px;color:#DCE4D6">${esc(e.mensaje || e.interes || 'Sin detalle')}</div>
+          ${wa ? `<div class="lactions"><a class="btn btn-sm btn-wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">💬 Responder WhatsApp</a></div>` : ''}
+        </div>`;
+      }).join('');
+      return;
+    }
+
+    const q = ($('lSearch').value || '').trim().toLowerCase();
+    const fSaas = $('lFilterSaas').value;
+    const fTipo = $('lFilterTipo').value;
+    const fProv = $('lFilterProv').value;
+
+    const list = leadsData.filter(l => {
+      const est = l.estado || 'nuevo';
+      if (leadFilterTab === 'hoy' && !['nuevo', 'seguimiento_d3', 'seguimiento_d7'].includes(est)) return false;
+      if (leadFilterTab === 'nuevo' && est !== 'nuevo') return false;
+      if (leadFilterTab === 'seguimiento' && !['seguimiento_d3', 'seguimiento_d7'].includes(est)) return false;
+      if (leadFilterTab === 'respondio' && !['respondio', 'trial'].includes(est)) return false;
+      if (leadFilterTab === 'cliente' && est !== 'cliente') return false;
+      if (leadFilterTab === 'todos' && est === 'descartado') return false;
+      if (fSaas && l.saas !== fSaas) return false;
+      if (fTipo && l.tipo !== fTipo) return false;
+      if (fProv && l.provincia !== fProv) return false;
+      if (q) {
+        const hay = `${l.empresa} ${l.ciudad} ${l.provincia} ${l.rubro} ${l.whatsapp} ${l.email} ${l.notas}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    $('lCount').textContent = `${list.length} de ${leadsData.length} leads`;
+    if (!list.length) {
+      box.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted)">
+        No hay leads en esta vista.<br>
+        <span style="font-size:12px">Usá <strong>🔍 Buscar Leads Ahora</strong> para capturar nuevos contactos con WhatsApp verificado en cualquier ciudad de Argentina.</span>
+      </div>`;
+      return;
+    }
+
+    box.innerHTML = list.slice(0, 60).map(l => {
+      const est = l.estado || 'nuevo';
+      const [estTxt, estCls] = ESTADO_LABEL[est] || [est, 'tag'];
+      const msgField = msgFieldForLead(l);
+      const msgVal = l[msgField] || l.mensajeInicial || '';
+      const waDigits = String(l.whatsapp || '').replace(/\D/g, '');
+      const webSafe = safeHttpUrl(l.web);
+      const urgent = est === 'seguimiento_d3' || est === 'seguimiento_d7';
+      const canMarkSent = ['nuevo', 'seguimiento_d3', 'seguimiento_d7'].includes(est);
+      const markLabel = est === 'seguimiento_d3' ? '✅ Marcar D3 enviado' : (est === 'seguimiento_d7' ? '✅ Marcar D7 enviado' : '✅ Marcar enviado');
+
+      return `<article class="lcard ${urgent ? 'urgent' : ''}" data-key="${esc(l.leadKey)}" data-field="${esc(msgField)}">
+        <div class="lhead">
+          <div>
+            <div class="ltitle">${esc(l.empresa)}</div>
+            <div class="lmeta">
+              <span>📍 ${esc(l.ciudad)}, ${esc(l.provincia)}</span>
+              <span>🏷️ ${esc(l.rubro || 'Comercio')}</span>
+              <span class="mono">📱 +${esc(waDigits)}</span>
+              ${l.email ? `<span>✉️ ${esc(l.email)}</span>` : ''}
+              ${webSafe ? `<a href="${esc(webSafe)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">🌐 Web ↗</a>` : ''}
+            </div>
+          </div>
+          <div class="ltags">
+            <span class="tag">${esc((SAAS_ICON[l.saas] || '') + ' ' + (l.saas || ''))}</span>
+            ${l.tipo === 'sponsor_b2b' ? '<span class="tag tag-gold">⭐ Sponsor B2B</span>' : ''}
+            <span class="tag ${esc(estCls)}">${esc(estTxt)}</span>
+            <span class="tag tag-blue mono">Score ${Number(l.score || 0)}</span>
+          </div>
+        </div>
+
+        <textarea class="lmsg-box" data-role="msg" aria-label="Mensaje para ${esc(l.empresa)}">${esc(msgVal)}</textarea>
+
+        <div class="lactions">
+          <div class="lactions-grp">
+            <button class="btn btn-sm btn-wa" type="button" data-act="wa" data-wa="${esc(waDigits)}">💬 Abrir WhatsApp 1-clic</button>
+            ${canMarkSent ? `<button class="btn btn-sm btn-g" type="button" data-act="sent">${esc(markLabel)}</button>` : ''}
+            <button class="btn btn-sm" type="button" data-act="copy">📋 Copiar</button>
+            <button class="btn btn-sm" type="button" data-act="regen">✨ IA</button>
+            ${l.email ? `<a class="btn btn-sm" href="mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(l.saas + ' para ' + l.empresa)}&body=${encodeURIComponent(msgVal)}">✉️ Mail</a>` : ''}
+          </div>
+          <div class="lactions-grp">
+            <button class="btn btn-sm" type="button" data-act="discard" title="No volver a contactar nunca">🚫 No contactar</button>
+          </div>
+        </div>
+
+        <div class="lnotes">
+          <select data-role="estado" aria-label="Estado">
+            <option value="nuevo" ${est==='nuevo'?'selected':''}>🆕 Nuevo</option>
+            <option value="contactado" ${est==='contactado'?'selected':''}>📤 Contactado (ag. D3)</option>
+            <option value="seguimiento_d3" ${est==='seguimiento_d3'?'selected':''}>⏰ Pendiente D3</option>
+            <option value="contactado_d3" ${est==='contactado_d3'?'selected':''}>📤 D3 enviado (ag. D7)</option>
+            <option value="seguimiento_d7" ${est==='seguimiento_d7'?'selected':''}>🚨 Pendiente D7</option>
+            <option value="contactado_d7" ${est==='contactado_d7'?'selected':''}>✓ Secuencia fin</option>
+            <option value="respondio" ${est==='respondio'?'selected':''}>💬 Respondió</option>
+            <option value="trial" ${est==='trial'?'selected':''}>🚀 En Trial 5d</option>
+            <option value="cliente" ${est==='cliente'?'selected':''}>✅ Cliente</option>
+            <option value="descartado" ${est==='descartado'?'selected':''}>🚫 No contactar</option>
+          </select>
+          <input type="text" data-role="notas" value="${esc(l.notas || '')}" placeholder="Agregar nota rápida (ej: pidió link, llamar jueves)...">
+          <button class="btn btn-sm" type="button" data-act="save">💾 Guardar</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  // Acciones delegadas en tarjetas de Leads
+  $('leadsContainer').addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('button[data-act]');
+    if (!btn) return;
+    const card = btn.closest('.lcard');
+    if (!card) return;
+    const leadKey = card.dataset.key;
+    const msgField = card.dataset.field || 'mensajeInicial';
+    const act = btn.dataset.act;
+    const msgEl = card.querySelector('[data-role="msg"]');
+    const notasEl = card.querySelector('[data-role="notas"]');
+    const estEl = card.querySelector('[data-role="estado"]');
+    const msgText = msgEl ? msgEl.value.trim() : '';
+
+    if (act === 'wa') {
+      const wa = btn.dataset.wa;
+      if (!wa) return toast('Sin número de WhatsApp', 'err');
+      window.open(`https://wa.me/${encodeURIComponent(wa)}?text=${encodeURIComponent(msgText)}`, '_blank', 'noopener,noreferrer');
+      toast('WhatsApp abierto. Cuando envíes, tocá "✅ Marcar enviado".');
+      return;
+    }
+
+    if (act === 'copy') {
+      try {
+        await navigator.clipboard.writeText(msgText);
+        toast('Mensaje copiado al portapapeles');
+      } catch (_) { toast('No se pudo copiar', 'err'); }
+      return;
+    }
+
+    btn.disabled = true;
+    try {
+      if (act === 'sent') {
+        // Save edited message first if changed, then mark contacted
+        const payload = { accion: 'actualizar_lead', leadKey, [msgField]: msgText, notas: notasEl ? notasEl.value.trim() : '' };
+        await apiLeads('POST', payload);
+        await apiLeads('POST', { accion: 'marcar_contactado', leadKey });
+        toast('Contacto registrado y recordatorio programado');
+        await loadLeads(true);
+      } else if (act === 'save') {
+        await apiLeads('POST', {
+          accion: 'actualizar_lead',
+          leadKey,
+          estado: estEl ? estEl.value : undefined,
+          notas: notasEl ? notasEl.value.trim() : '',
+          [msgField]: msgText
+        });
+        toast('Cambios guardados');
+        await loadLeads(true);
+      } else if (act === 'discard') {
+        await apiLeads('POST', { accion: 'actualizar_lead', leadKey, estado: 'descartado' });
+        toast('Lead bloqueado permanentemente (anti-spam)');
+        await loadLeads(true);
+      } else if (act === 'regen') {
+        const orig = btn.textContent;
+        btn.textContent = '⏳...';
+        const res = await apiLeads('POST', { accion: 'regenerar_ia', leadKey });
+        if (res.lead && msgEl) msgEl.value = res.lead[msgField] || res.lead.mensajeInicial || msgText;
+        toast('Mensajes reescritos con Claude Haiku');
+        btn.textContent = orig;
+      }
+    } catch (e) {
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Filtros CRM
+  document.querySelectorAll('.lchip').forEach(c => c.addEventListener('click', () => {
+    leadFilterTab = c.dataset.lf;
+    document.querySelectorAll('.lchip').forEach(x => x.classList.toggle('active', x === c));
+    renderLeads();
+  }));
+  ['lSearch', 'lFilterSaas', 'lFilterTipo', 'lFilterProv'].forEach(id => {
+    $(id).addEventListener('input', renderLeads);
+    $(id).addEventListener('change', renderLeads);
+  });
+
+  // Modales CRM
+  const bindModal = (openId, modalId, closeIds) => {
+    if (openId) $(openId).addEventListener('click', () => $(modalId).classList.remove('hidden'));
+    closeIds.forEach(cid => $(cid).addEventListener('click', () => $(modalId).classList.add('hidden')));
+    $(modalId).addEventListener('click', (e) => { if (e.target.id === modalId) $(modalId).classList.add('hidden'); });
+  };
+  bindModal('btnOpenSearchLead', 'searchLeadModal', ['btnCloseSearchLead']);
+  bindModal('btnOpenNewLead', 'newLeadModal', ['btnCloseNewLead']);
+  bindModal('btnOpenSpeech', 'speechModal', ['btnCloseSpeech', 'btnOkSpeech']);
+
+  $('searchLeadForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = $('btnSubmitSearchLead');
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = '⏳ Buscando y redactando con IA...';
+    try {
+      const res = await apiLeads('POST', {
+        accion: 'buscar_ahora',
+        ciudad: $('slCiudad').value.trim(),
+        provincia: $('slProvincia').value.trim(),
+        saas: $('slSaas').value,
+        tipo: $('slTipo').value,
+        limite: Number($('slLimite').value) || 10
+      });
+      $('searchLeadModal').classList.add('hidden');
+      toast(res.mensaje || `Capturados: ${res.capturados || 0} leads`);
+      await loadLeads(true);
+    } catch (e) {
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+
+  $('newLeadForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = $('btnSubmitNewLead');
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.textContent = '⏳ Guardando y redactando...';
+    try {
+      await apiLeads('POST', {
+        accion: 'agregar_manual',
+        empresa: $('nlEmpresa').value.trim(),
+        whatsapp: $('nlWhatsapp').value.trim(),
+        email: $('nlEmail').value.trim(),
+        ciudad: $('nlCiudad').value.trim(),
+        provincia: $('nlProvincia').value.trim(),
+        saas: $('nlSaas').value,
+        tipo: $('nlTipo').value,
+        notas: $('nlNotas').value.trim()
+      });
+      $('newLeadForm').reset();
+      $('nlCiudad').value = 'Paraná';
+      $('nlProvincia').value = 'Entre Ríos';
+      $('newLeadModal').classList.add('hidden');
+      toast('Lead cargado con mensajes IA listos');
+      await loadLeads(true);
+    } catch (e) {
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+
   // Navegación
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
     activeTab = b.dataset.tab;
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-    ['visitas', 'clientes', 'apps'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
+    ['visitas', 'clientes', 'leads', 'apps'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
     if (activeTab === 'clientes' && usersLoadedFor !== activeCountry) loadClientes(true);
+    if (activeTab === 'leads' && !leadsLoaded) loadLeads(false);
   }));
 
   document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => {
@@ -810,9 +1432,9 @@
     loadClientes(true);
   }));
 
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip:not(.lchip)').forEach(c => c.addEventListener('click', () => {
     activeFilter = c.dataset.f;
-    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
+    document.querySelectorAll('.chip:not(.lchip)').forEach(x => x.classList.toggle('active', x === c));
     renderClientes();
   }));
   $('cSearch').addEventListener('input', renderClientes);
@@ -820,6 +1442,7 @@
   $('btnRefresh').addEventListener('click', () => {
     loadVisitas(false).catch(e => toast(e.message, 'err'));
     if (activeTab === 'clientes') loadClientes(false);
+    if (activeTab === 'leads') loadLeads(false);
   });
 
   $('btnLock').addEventListener('click', () => {
@@ -828,6 +1451,7 @@
     clearInterval(autoTimer);
     masterKey = '';
     usersLoadedFor = '';
+    leadsLoaded = false;
     $('inKey').value = '';
     $('appView').classList.add('hidden');
     $('loginView').classList.remove('hidden');
@@ -841,6 +1465,7 @@
     else sessionStorage.setItem(STORAGE_KEY, masterKey);
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
+    loadLeads(true).catch(() => {});
     clearInterval(autoTimer);
     autoTimer = setInterval(() => loadVisitas(true).catch(() => {}), 60000);
   }
@@ -857,19 +1482,9 @@
   });
 
   (async function boot() {
-    const qs = new URLSearchParams(location.search);
-    const urlKey = (qs.get('k') || qs.get('key') || '').trim();
-    if (urlKey) {
-      try {
-        await enter(urlKey, true);
-        history.replaceState({}, document.title, location.pathname);
-        return;
-      } catch (e) {
-        $('inKey').value = urlKey;
-        $('loginErr').textContent = e.message;
-        $('loginErr').classList.remove('hidden');
-        return;
-      }
+    // Seguridad: nunca aceptar la clave maestra por querystring (?k= / ?key=) para evitar filtración en historial/logs
+    if (location.search && /[?&](k|key)=/i.test(location.search)) {
+      history.replaceState({}, document.title, location.pathname);
     }
     const saved = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '';
     if (saved) {
