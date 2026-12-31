@@ -426,7 +426,7 @@
 
     <div id="antiSpamBar" class="antispam-bar antispam-ok">
       <span>🛡️ <strong>Ritmo Anti-Spam (Gmail + WA):</strong> <span id="lSentToday">0</span> / 25 envíos hoy · Enviá por <strong>Gmail LABStudio</strong> o WhatsApp sin tocar tu número personal</span>
-      <span class="muted" id="lQueueInfo">Solo CampoIA · ConstructorIA · FiscoIA · ComercioIA</span>
+      <span class="muted" id="lQueueInfo">CampoIA · ConstructorIA · FiscoIA · ComercioIA · ConserjerIA</span>
     </div>
 
     <div class="kpis">
@@ -454,11 +454,12 @@
       <div class="filter-bar">
         <input id="lSearch" type="search" placeholder="Buscar empresa, ciudad, rubro o teléfono...">
         <select id="lFilterSaas">
-          <option value="">Todas las SaaS (4)</option>
+          <option value="">Todas las SaaS (5)</option>
           <option value="CampoIA">🌾 CampoIA</option>
           <option value="ConstructorIA">🏗️ ConstructorIA</option>
           <option value="FiscoIA">🧾 FiscoIA</option>
           <option value="ComercioIA">🏪 ComercioIA</option>
+          <option value="ConserjerIA">🏨 ConserjerIA</option>
         </select>
         <select id="lFilterTipo">
           <option value="">Cliente + Sponsor</option>
@@ -583,13 +584,14 @@
       </div>
       <div class="form-2">
         <div class="field">
-          <label>SaaS (solo las 4 listas)</label>
+          <label>SaaS (las 5 listas)</label>
           <select id="slSaas">
-            <option value="">Rotación automática (4)</option>
+            <option value="">Rotación automática (5)</option>
             <option value="CampoIA">🌾 CampoIA</option>
             <option value="ConstructorIA">🏗️ ConstructorIA</option>
             <option value="FiscoIA">🧾 FiscoIA</option>
             <option value="ComercioIA">🏪 ComercioIA</option>
+            <option value="ConserjerIA">🏨 ConserjerIA</option>
           </select>
         </div>
         <div class="field">
@@ -620,8 +622,8 @@
     </div>
     <form id="newLeadForm">
       <div class="field">
-        <label>Empresa / Estudio / Comercio</label>
-        <input id="nlEmpresa" type="text" required placeholder="Ej: Corralón El Litoral">
+        <label>Empresa / Estudio / Comercio / Hotel</label>
+        <input id="nlEmpresa" type="text" required placeholder="Ej: Hotel Termal / Corralón El Litoral">
       </div>
       <div class="form-2">
         <div class="field">
@@ -651,6 +653,7 @@
             <option value="CampoIA">🌾 CampoIA</option>
             <option value="FiscoIA">🧾 FiscoIA</option>
             <option value="ComercioIA">🏪 ComercioIA</option>
+            <option value="ConserjerIA">🏨 ConserjerIA</option>
           </select>
         </div>
         <div class="field">
@@ -1075,10 +1078,10 @@
   });
 
   // =========================================================================
-  // 3. CRM / PROSPECTOR NACIONAL (SOLO CampoIA · ConstructorIA · FiscoIA · ComercioIA)
+  // 3. CRM / PROSPECTOR NACIONAL (CampoIA · ConstructorIA · FiscoIA · ComercioIA · ConserjerIA)
   // =========================================================================
   const PROSPECTOR_EP = `${BASE}/labstudio-prospector-api`;
-  const SAAS_ICON = { CampoIA: '🌾', ConstructorIA: '🏗️', FiscoIA: '🧾', ComercioIA: '🏪' };
+  const SAAS_ICON = { CampoIA: '🌾', ConstructorIA: '🏗️', FiscoIA: '🧾', ComercioIA: '🏪', ConserjerIA: '🏨' };
   const ESTADO_LABEL = {
     nuevo: ['🆕 Nuevo', 'tag'],
     contactado: ['📤 Contactado', 'tag-blue'],
