@@ -1,6 +1,6 @@
 /* LABStudio Admin Multi-SaaS — Service Worker v2.0
    Caches ONLY static shell assets; NEVER caches live stats or admin API calls. */
-const CACHE_NAME = 'labstudio-admin-pwa-v4';
+const CACHE_NAME = 'labstudio-admin-pwa-v5';
 const SHELL = [
   './admin-multi-saas.html',
   './admin-manifest.json',
