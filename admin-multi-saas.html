@@ -425,7 +425,7 @@
     </div>
 
     <div id="antiSpamBar" class="antispam-bar antispam-ok">
-      <span>🛡️ <strong>Ritmo Anti-Spam WhatsApp:</strong> <span id="lSentToday">0</span> / 25 recomendados hoy · 100% envío manual 1-clic (cero bots que baneen tu línea)</span>
+      <span>🛡️ <strong>Ritmo Anti-Spam (Gmail + WA):</strong> <span id="lSentToday">0</span> / 25 envíos hoy · Enviá por <strong>Gmail LABStudio</strong> o WhatsApp sin tocar tu número personal</span>
       <span class="muted" id="lQueueInfo">Solo CampoIA · ConstructorIA · FiscoIA · ComercioIA</span>
     </div>
 
@@ -443,6 +443,7 @@
       </h2>
       <div class="filter-bar">
         <button class="chip lchip active" data-lf="hoy" type="button">🔥 Cola de Hoy</button>
+        <button class="chip lchip" data-lf="con_email" type="button">📧 Con Email</button>
         <button class="chip lchip" data-lf="nuevo" type="button">🆕 Nuevos</button>
         <button class="chip lchip" data-lf="seguimiento" type="button">⏰ Día 3 / Día 7</button>
         <button class="chip lchip" data-lf="respondio" type="button">💬 En charla / Trial</button>
@@ -1212,6 +1213,7 @@
       if (leadFilterTab === 'seguimiento' && !['seguimiento_d3', 'seguimiento_d7'].includes(est)) return false;
       if (leadFilterTab === 'respondio' && !['respondio', 'trial'].includes(est)) return false;
       if (leadFilterTab === 'cliente' && est !== 'cliente') return false;
+      if (leadFilterTab === 'con_email' && (!l.email || est === 'descartado')) return false;
       if (leadFilterTab === 'todos' && est === 'descartado') return false;
       if (fSaas && l.saas !== fSaas) return false;
       if (fTipo && l.tipo !== fTipo) return false;
@@ -1227,7 +1229,7 @@
     if (!list.length) {
       box.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted)">
         No hay leads en esta vista.<br>
-        <span style="font-size:12px">Usá <strong>🔍 Buscar Leads Ahora</strong> para capturar nuevos contactos con WhatsApp verificado en cualquier ciudad de Argentina.</span>
+        <span style="font-size:12px">Usá <strong>🔍 Buscar Leads Ahora</strong> para capturar nuevos contactos (WhatsApp y Email público) en cualquier ciudad de Argentina.</span>
       </div>`;
       return;
     }
@@ -1250,7 +1252,7 @@
             <div class="lmeta">
               <span>📍 ${esc(l.ciudad)}, ${esc(l.provincia)}</span>
               <span>🏷️ ${esc(l.rubro || 'Comercio')}</span>
-              <span class="mono">📱 +${esc(waDigits)}</span>
+              ${waDigits ? `<span class="mono">📱 +${esc(waDigits)}</span>` : ''}
               ${l.email ? `<span>✉️ ${esc(l.email)}</span>` : ''}
               ${webSafe ? `<a href="${esc(webSafe)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">🌐 Web ↗</a>` : ''}
             </div>
@@ -1265,13 +1267,17 @@
 
         <textarea class="lmsg-box" data-role="msg" aria-label="Mensaje para ${esc(l.empresa)}">${esc(msgVal)}</textarea>
 
+        <div class="lnotes" style="margin-bottom:2px">
+          <input type="email" data-role="email" value="${esc(l.email || '')}" placeholder="Email destino (ej: contacto@empresa.com.ar) para enviar desde labstudio.pna@gmail.com">
+          <button class="btn btn-sm btn-gold" type="button" data-act="send_mail" title="Envía este mensaje + link a LABStudio.pna y a ${esc(l.saas)} directo desde labstudio.pna@gmail.com">📧 Enviar Mail (Gmail LABStudio)</button>
+        </div>
+
         <div class="lactions">
           <div class="lactions-grp">
-            <button class="btn btn-sm btn-wa" type="button" data-act="wa" data-wa="${esc(waDigits)}">💬 Abrir WhatsApp 1-clic</button>
+            ${waDigits ? `<button class="btn btn-sm btn-wa" type="button" data-act="wa" data-wa="${esc(waDigits)}">💬 WhatsApp 1-clic</button>` : ''}
             ${canMarkSent ? `<button class="btn btn-sm btn-g" type="button" data-act="sent">${esc(markLabel)}</button>` : ''}
             <button class="btn btn-sm" type="button" data-act="copy">📋 Copiar</button>
             <button class="btn btn-sm" type="button" data-act="regen">✨ IA</button>
-            ${l.email ? `<a class="btn btn-sm" href="mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(l.saas + ' para ' + l.empresa)}&body=${encodeURIComponent(msgVal)}">✉️ Mail</a>` : ''}
           </div>
           <div class="lactions-grp">
             <button class="btn btn-sm" type="button" data-act="discard" title="No volver a contactar nunca">🚫 No contactar</button>
@@ -1309,8 +1315,10 @@
     const act = btn.dataset.act;
     const msgEl = card.querySelector('[data-role="msg"]');
     const notasEl = card.querySelector('[data-role="notas"]');
+    const emailEl = card.querySelector('[data-role="email"]');
     const estEl = card.querySelector('[data-role="estado"]');
     const msgText = msgEl ? msgEl.value.trim() : '';
+    const emailVal = emailEl ? emailEl.value.trim() : '';
 
     if (act === 'wa') {
       const wa = btn.dataset.wa;
@@ -1330,9 +1338,28 @@
 
     btn.disabled = true;
     try {
-      if (act === 'sent') {
-        // Save edited message first if changed, then mark contacted
-        const payload = { accion: 'actualizar_lead', leadKey, [msgField]: msgText, notas: notasEl ? notasEl.value.trim() : '' };
+      if (act === 'send_mail') {
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          toast('Ingresá un email válido antes de enviar', 'err');
+          emailEl?.focus();
+          return;
+        }
+        const orig = btn.textContent;
+        btn.textContent = '⏳ Enviando Gmail...';
+        try {
+          const res = await apiLeads('POST', {
+            accion: 'enviar_email',
+            leadKey,
+            email: emailVal,
+            mensaje: msgText
+          });
+          toast(`✅ Mail enviado a ${res.destino || emailVal} desde labstudio.pna@gmail.com`);
+          await loadLeads(true);
+        } finally {
+          btn.textContent = orig;
+        }
+      } else if (act === 'sent') {
+        const payload = { accion: 'actualizar_lead', leadKey, email: emailVal, [msgField]: msgText, notas: notasEl ? notasEl.value.trim() : '' };
         await apiLeads('POST', payload);
         await apiLeads('POST', { accion: 'marcar_contactado', leadKey });
         toast('Contacto registrado y recordatorio programado');
@@ -1341,6 +1368,7 @@
         await apiLeads('POST', {
           accion: 'actualizar_lead',
           leadKey,
+          email: emailVal,
           estado: estEl ? estEl.value : undefined,
           notas: notasEl ? notasEl.value.trim() : '',
           [msgField]: msgText
