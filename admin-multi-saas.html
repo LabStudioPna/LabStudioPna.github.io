@@ -286,8 +286,8 @@
       </label>
       <button class="btn btn-g btn-full" type="submit">Entrar</button>
     </form>
-    <button id="btnInstallLogin" class="btn btn-gold btn-full" style="margin-top:10px" type="button">📲 Instalar App (PC / iPad / Celular)</button>
-    <a class="btn btn-full" style="margin-top:8px" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip">⬇️ Descargar Instalador (.ZIP)</a>
+    <button id="btnInstallLogin" class="btn btn-gold btn-full" style="margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px" type="button"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>Instalar App (PC / iPad / Celular)</span></button>
+    <a class="btn btn-full" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:7px" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="currentColor" fill-opacity="0.14"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Instalador (.ZIP)</span></a>
     <div id="loginErr" class="err-msg hidden"></div>
   </div>
 </section>
@@ -303,27 +303,27 @@
       </div>
     </div>
     <div class="top-btns">
-      <button id="btnInstallHeader" class="btn btn-gold btn-sm" type="button" title="Instalar o descargar en PC, Notebook, iPad o Celular">📲 App</button>
-      <button id="btnRefresh" class="btn btn-g btn-icon" type="button" title="Actualizar">🔄</button>
-      <button id="btnLock" class="btn btn-icon" type="button" title="Salir y olvidar clave en este equipo">🔒</button>
+      <button id="btnInstallHeader" class="btn btn-gold btn-sm" type="button" title="Instalar o descargar en PC, Notebook, iPad o Celular" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>App</span></button>
+      <button id="btnRefresh" class="btn btn-g btn-icon" type="button" title="Actualizar" style="display:inline-flex;align-items:center;justify-content:center"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+      <button id="btnLock" class="btn btn-icon" type="button" title="Salir y olvidar clave en este equipo" style="display:inline-flex;align-items:center;justify-content:center"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2.5" fill="currentColor" fill-opacity="0.16"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
     </div>
   </header>
 
   <!-- Banner de instalación en el escritorio (desaparece solo una vez instalada) -->
   <div id="installBanner" class="install-banner">
-    <span>📲 <strong>Instalala como App nativa</strong> en PC, Notebook, iPad o Celular (100% responsiva).</span>
+    <span style="display:inline-flex;align-items:center;gap:7px"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span><strong>Instalala como App nativa</strong> en PC, Notebook, iPad o Celular (100% responsiva).</span></span>
     <div class="install-banner-btns" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button id="btnInstallTop" class="btn btn-gold btn-sm" type="button">📲 Instalar 1-clic</button>
-      <a class="btn btn-sm" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip">⬇️ Descargar .ZIP</a>
+      <button id="btnInstallTop" class="btn btn-gold btn-sm" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>Instalar 1-clic</span></button>
+      <a class="btn btn-sm" href="./descargas/LABStudio-Admin-Instalador.zip" download="LABStudio-Admin-Instalador.zip" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="currentColor" fill-opacity="0.14"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar .ZIP</span></a>
     </div>
   </div>
 
   <!-- 4 Pestañas simples -->
   <nav class="tabs">
-    <button class="tab active" data-tab="visitas" type="button">📊 Visitas</button>
-    <button class="tab" data-tab="clientes" type="button">🔑 Clientes</button>
-    <button class="tab" data-tab="leads" type="button">🎯 Leads <span id="leadsBadge" class="badge-pill hidden">0</span></button>
-    <button class="tab" data-tab="apps" type="button">🚀 Mis Apps</button>
+    <button class="tab active" data-tab="visitas" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="currentColor" fill-opacity="0.14"/><line x1="8" y1="17" x2="8" y2="12"/><line x1="12" y1="17" x2="12" y2="8"/><line x1="16" y1="17" x2="16" y2="14"/></svg><span>Visitas</span></button>
+    <button class="tab" data-tab="clientes" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4" fill="currentColor" fill-opacity="0.14"/></svg><span>Clientes</span></button>
+    <button class="tab" data-tab="leads" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>Leads</span> <span id="leadsBadge" class="badge-pill hidden">0</span></button>
+    <button class="tab" data-tab="apps" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.12"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.12"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/></svg><span>Mis Apps</span></button>
   </nav>
 
   <!-- 1. VISITAS EN VIVO (vista sencilla original) -->
@@ -354,7 +354,7 @@
     <div class="card">
       <h2>
         <span>Últimas 25 Visitas</span>
-        <a id="btnCsv" class="btn btn-sm" href="#" download="visitas-labstudio.csv">📥 Excel CSV</a>
+        <a id="btnCsv" class="btn btn-sm" href="#" download="visitas-labstudio.csv" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="currentColor" fill-opacity="0.14"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Excel CSV</span></a>
       </h2>
       <div class="twrap">
         <table>
@@ -380,7 +380,7 @@
         </button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button id="btnRunQa" class="btn btn-sm" type="button">🤖 Probar QA</button>
+        <button id="btnRunQa" class="btn btn-sm" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><polyline points="8.5 12.5 10.5 12.5 11.8 9.5 13.3 15 14.5 12.5 16 12.5"/></svg><span>Probar QA</span></button>
         <button id="btnOpenNew" class="btn btn-g" type="button">＋ Nuevo / Activar</button>
       </div>
     </div>
@@ -417,15 +417,15 @@
   <section id="tab-leads" class="hidden">
     <div class="cli-bar">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button id="btnOpenSearchLead" class="btn btn-g" type="button">🔍 Buscar Leads Ahora</button>
+        <button id="btnOpenSearchLead" class="btn btn-g" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="currentColor" fill-opacity="0.16"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Buscar Leads Ahora</span></button>
         <button id="btnOpenNewLead" class="btn" type="button">＋ Lead Manual</button>
-        <button id="btnOpenSpeech" class="btn btn-gold" type="button">📖 Speech de Ventas</button>
+        <button id="btnOpenSpeech" class="btn btn-gold" type="button" style="display:inline-flex;align-items:center;gap:6px"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.14"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.14"/></svg><span>Speech de Ventas</span></button>
       </div>
       <span class="muted mono" id="lCoverage">Cobertura AR: —</span>
     </div>
 
     <div id="antiSpamBar" class="antispam-bar antispam-ok">
-      <span>🛡️ <strong>Ritmo Anti-Spam (Gmail + WA):</strong> <span id="lSentToday">0</span> / 25 envíos hoy · Enviá por <strong>Gmail LABStudio</strong> o WhatsApp sin tocar tu número personal</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.16"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Ritmo Anti-Spam (Gmail + WA):</strong> <span id="lSentToday">0</span> / 25 envíos hoy · Enviá por <strong>Gmail LABStudio</strong> o WhatsApp sin tocar tu número personal</span></span>
       <span class="muted" id="lQueueInfo">CampoIA · ConstructorIA · FiscoIA · ComercioIA · ConserjerIA</span>
     </div>
 
@@ -442,29 +442,29 @@
         <span class="muted mono" id="lCount">Cargando...</span>
       </h2>
       <div class="filter-bar">
-        <button class="chip lchip active" data-lf="hoy" type="button">🔥 Cola de Hoy</button>
-        <button class="chip lchip" data-lf="con_email" type="button">📧 Con Email</button>
-        <button class="chip lchip" data-lf="nuevo" type="button">🆕 Nuevos</button>
-        <button class="chip lchip" data-lf="seguimiento" type="button">⏰ Día 3 / Día 7</button>
-        <button class="chip lchip" data-lf="respondio" type="button">💬 En charla / Trial</button>
-        <button class="chip lchip" data-lf="cliente" type="button">✅ Clientes</button>
+        <button class="chip lchip active" data-lf="hoy" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.2"/></svg><span>Cola de Hoy</span></button>
+        <button class="chip lchip" data-lf="con_email" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M3 7l9 6 9-6"/></svg><span>Con Email</span></button>
+        <button class="chip lchip" data-lf="nuevo" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.2"/></svg><span>Nuevos</span></button>
+        <button class="chip lchip" data-lf="seguimiento" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polyline points="12 7 12 12 15.5 14"/></svg><span>Día 3 / Día 7</span></button>
+        <button class="chip lchip" data-lf="respondio" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.16"/></svg><span>En charla / Trial</span></button>
+        <button class="chip lchip" data-lf="cliente" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="M9 12l2 2 4-4"/></svg><span>Clientes</span></button>
         <button class="chip lchip" data-lf="todos" type="button">Todos</button>
-        <button class="chip lchip" data-lf="entrantes" type="button">📩 Entrantes Bot WA</button>
+        <button class="chip lchip" data-lf="entrantes" type="button" style="display:inline-flex;align-items:center;gap:5px"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="currentColor" fill-opacity="0.14"/></svg><span>Entrantes Bot WA</span></button>
       </div>
       <div class="filter-bar">
         <input id="lSearch" type="search" placeholder="Buscar empresa, ciudad, rubro o teléfono...">
         <select id="lFilterSaas">
           <option value="">Todas las SaaS (5)</option>
-          <option value="CampoIA">🌾 CampoIA</option>
-          <option value="ConstructorIA">🏗️ ConstructorIA</option>
-          <option value="FiscoIA">🧾 FiscoIA</option>
-          <option value="ComercioIA">🏪 ComercioIA</option>
-          <option value="ConserjerIA">🏨 ConserjerIA</option>
+          <option value="CampoIA">CampoIA</option>
+          <option value="ConstructorIA">ConstructorIA</option>
+          <option value="FiscoIA">FiscoIA</option>
+          <option value="ComercioIA">ComercioIA</option>
+          <option value="ConserjerIA">ConserjerIA</option>
         </select>
         <select id="lFilterTipo">
           <option value="">Cliente + Sponsor</option>
           <option value="cliente_saas">Cliente SaaS</option>
-          <option value="sponsor_b2b">⭐ Sponsor B2B</option>
+          <option value="sponsor_b2b">Sponsor B2B</option>
         </select>
         <select id="lFilterProv">
           <option value="">Todas las provincias</option>
@@ -547,7 +547,7 @@
 <div id="installModal" class="modal-bg hidden">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>📲 Guardar en el escritorio</h3>
+      <h3 style="display:inline-flex;align-items:center;gap:7px"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>Guardar en el escritorio</span></h3>
       <button class="btn btn-sm" id="btnCloseInstall" type="button">✕</button>
     </div>
     <div id="installSteps"></div>
@@ -555,11 +555,11 @@
   </div>
 </div>
 
-<!-- MODAL RESULTADO ROBOT QA -->
+<!-- MODAL RESULTADO DIAGNOSTICO QA -->
 <div id="qaModal" class="modal-bg hidden">
   <div class="modal-card" style="max-width:600px;max-height:85vh;overflow-y:auto">
     <div class="modal-head">
-      <h3 id="qaModalTitle">🤖 Robot QA</h3>
+      <h3 id="qaModalTitle" style="display:inline-flex;align-items:center;gap:7px"><svg style="width:16px;height:16px;stroke:var(--green,#10B981);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="var(--green,#10B981)" fill-opacity="0.16"/><polyline points="8.5 12.5 10.5 12.5 11.8 9.5 13.3 15 14.5 12.5 16 12.5"/></svg><span>Monitor QA Automático</span></h3>
       <button class="btn btn-sm" id="btnCloseQa" type="button">✕</button>
     </div>
     <div id="qaModalBody" style="font-size:13px;line-height:1.5"></div>
@@ -570,7 +570,7 @@
 <div id="searchLeadModal" class="modal-bg hidden">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>🔍 Buscar Leads en Argentina</h3>
+      <h3 style="display:inline-flex;align-items:center;gap:7px"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="currentColor" fill-opacity="0.16"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Buscar Leads en Argentina</span></h3>
       <button class="btn btn-sm" id="btnCloseSearchLead" type="button">✕</button>
     </div>
     <form id="searchLeadForm">
@@ -587,11 +587,11 @@
           <label>SaaS (las 5 listas)</label>
           <select id="slSaas">
             <option value="">Rotación automática (5)</option>
-            <option value="CampoIA">🌾 CampoIA</option>
-            <option value="ConstructorIA">🏗️ ConstructorIA</option>
-            <option value="FiscoIA">🧾 FiscoIA</option>
-            <option value="ComercioIA">🏪 ComercioIA</option>
-            <option value="ConserjerIA">🏨 ConserjerIA</option>
+            <option value="CampoIA">CampoIA</option>
+            <option value="ConstructorIA">ConstructorIA</option>
+            <option value="FiscoIA">FiscoIA</option>
+            <option value="ComercioIA">ComercioIA</option>
+            <option value="ConserjerIA">ConserjerIA</option>
           </select>
         </div>
         <div class="field">
@@ -599,7 +599,7 @@
           <select id="slTipo">
             <option value="">Automático</option>
             <option value="cliente_saas">Cliente SaaS</option>
-            <option value="sponsor_b2b">⭐ Sponsor B2B</option>
+            <option value="sponsor_b2b">Sponsor B2B</option>
           </select>
         </div>
       </div>
@@ -608,7 +608,7 @@
         <input id="slLimite" type="number" value="10" min="1" max="30">
       </div>
       <p class="muted" style="margin-bottom:12px">Fuente 100% gratuita (OpenStreetMap + enriquecimiento web público) + redacción IA Claude. Puede demorar 15–45 segundos.</p>
-      <button id="btnSubmitSearchLead" class="btn btn-g btn-full" type="submit">🚀 Iniciar Prospección</button>
+      <button id="btnSubmitSearchLead" class="btn btn-g btn-full" type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg><span>Iniciar Prospección</span></button>
     </form>
   </div>
 </div>
@@ -1008,11 +1008,12 @@
     const cfg = COUNTRIES[activeCountry];
     const btn = $('btnRunQa');
     btn.disabled = true;
-    const origText = btn.textContent;
-    btn.textContent = '⏳ Probando...';
-    $('qaModalTitle').textContent = `🤖 Robot QA · ${cfg.name}`;
+    const origHtml = btn.innerHTML;
+    btn.textContent = 'Probando...';
+    const qaSvg = '<svg style="width:16px;height:16px;stroke:var(--green,#10B981);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="var(--green,#10B981)" fill-opacity="0.16"/><polyline points="8.5 12.5 10.5 12.5 11.8 9.5 13.3 15 14.5 12.5 16 12.5"/></svg>';
+    $('qaModalTitle').innerHTML = `${qaSvg}<span>Monitor QA · ${esc(cfg.name)}</span>`;
     $('qaModalBody').innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted)">
-      <div style="font-size:26px;margin-bottom:8px">🤖</div>
+      <div style="margin-bottom:10px;display:flex;justify-content:center"><svg style="width:34px;height:34px;stroke:var(--green,#10B981);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="var(--green,#10B981)" fill-opacity="0.16"/><polyline points="8.5 12.5 10.5 12.5 11.8 9.5 13.3 15 14.5 12.5 16 12.5"/></svg></div>
       <strong style="color:var(--text)">Ejecutando 11 pruebas en vivo...</strong><br>
       Verificando web, app PWA, login Google, proxy IA, cobros y clientes virtuales conversando con el Bot 24/7 (~10–25 seg).
     </div>`;
@@ -1030,7 +1031,7 @@
       if (!r.ok || data.error) {
         const errMsg = data.error || `HTTP ${r.status}`;
         $('qaModalBody').innerHTML = `<div style="padding:14px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5">
-          <strong>❌ Error al ejecutar QA:</strong> ${esc(errMsg)}
+          <strong>Error al ejecutar QA:</strong> ${esc(errMsg)}
         </div>`;
         toast(`QA error: ${errMsg}`, 'err');
         return;
@@ -1047,7 +1048,7 @@
         const ms = it.ms != null ? `${it.ms} ms` : '';
         return `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);margin-bottom:6px">
           <div style="min-width:0">
-            <div style="font-weight:700;color:${it.ok ? 'var(--green)' : '#F87171'}">${it.ok ? '✅' : '❌'} ${esc(label)}</div>
+            <div style="font-weight:700;color:${it.ok ? 'var(--green)' : '#F87171'}">${it.ok ? '✓' : '✕'} ${esc(label)}</div>
             ${det ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-word">${esc(det)}</div>` : ''}
           </div>
           <span class="mono" style="font-size:11px;color:var(--muted);white-space:nowrap">${esc(ms)}</span>
@@ -1057,10 +1058,10 @@
       $('qaModalBody').innerHTML = `
         <div style="padding:12px 14px;border-radius:10px;margin-bottom:12px;background:${allOk ? 'rgba(143,193,94,.12)' : 'rgba(239,68,68,.12)'};border:1px solid ${allOk ? 'rgba(143,193,94,.4)' : 'rgba(239,68,68,.4)'}">
           <div style="font-weight:800;font-size:15px;color:${allOk ? 'var(--green)' : '#FCA5A5'}">
-            ${allOk ? '✅ Todo funcionando perfecto' : '🚨 Se detectaron fallas'} · ${passed}/${total} pruebas OK
+            ${allOk ? '✓ Todo funcionando perfecto' : '! Se detectaron fallas'} · ${passed}/${total} pruebas OK
           </div>
           <div style="font-size:12px;color:var(--muted);margin-top:3px">
-            ${data.mpInfo ? `💳 ${esc(data.mpInfo)} · ` : ''}${data.emailEnviado ? '📧 Reporte completo enviado a labstudio.pna@gmail.com' : 'Verificación finalizada en tiempo real'}
+            ${data.mpInfo ? `${esc(data.mpInfo)} · ` : ''}${data.emailEnviado ? 'Reporte completo enviado a labstudio.pna@gmail.com' : 'Verificación finalizada en tiempo real'}
           </div>
         </div>
         ${rows || '<div class="muted">Sin detalle individual devuelto.</div>'}
@@ -1068,12 +1069,12 @@
       toast(allOk ? `QA ${cfg.name}: ${passed}/${total} OK` : `QA ${cfg.name}: ${total - passed} falla(s)`, allOk ? 'ok' : 'err');
     } catch (e) {
       $('qaModalBody').innerHTML = `<div style="padding:14px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#FCA5A5">
-        <strong>❌ Error de red / CORS:</strong> ${esc(e.message)}
+        <strong>Error de red / CORS:</strong> ${esc(e.message)}
       </div>`;
       toast(e.message, 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = origText;
+      btn.innerHTML = origHtml;
     }
   });
 

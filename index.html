@@ -877,8 +877,8 @@
         </div>
       </div>
 
-      <div class="touch-hint">
-        <span>👆</span> Arrastrá o usá los controles para rotar &nbsp;·&nbsp; Tocá una tarjeta para visitar el producto
+      <div class="touch-hint" style="display:inline-flex;align-items:center;gap:6px;">
+        <svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/></svg><span>Arrastrá o usá los controles para rotar &nbsp;·&nbsp; Tocá una tarjeta para visitar el producto</span>
       </div>
     </div>
 
@@ -1659,8 +1659,8 @@
   fetch(url).then(r=>r.json()).then(data=>{
     if(new URLSearchParams(window.location.search).has('labstats')){
       const el = document.createElement('div');
-      el.style.cssText='position:fixed;bottom:80px;left:20px;background:#0A0C12;border:1px solid #FF6B4A;color:#FF6B4A;font-family:monospace;font-size:12px;padding:8px 14px;border-radius:6px;z-index:9999;opacity:0.9';
-      el.innerHTML = '👁 ' + data.visitas + ' visitas';
+      el.style.cssText='position:fixed;bottom:80px;left:20px;background:#0A0C12;border:1px solid #FF6B4A;color:#FF6B4A;font-family:monospace;font-size:12px;padding:8px 14px;border-radius:6px;z-index:9999;opacity:0.9;display:inline-flex;align-items:center;gap:6px';
+      el.innerHTML = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="3"/></svg><span>' + data.visitas + ' visitas</span>';
       document.body.appendChild(el);
     }
   }).catch(()=>{});
