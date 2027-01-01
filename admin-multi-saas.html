@@ -490,7 +490,7 @@
     <div class="cli-bar">
       <div class="countries">
         <button class="abtn cbtn active" data-api="all" type="button">⚡ Todas (2 APIs)</button>
-        <button class="abtn cbtn" data-api="obra" type="button">🏗️ ObraIA (+2.525 SKUs)</button>
+        <button class="abtn cbtn" data-api="obra" type="button">🏗️ ConstruyoIA (+2.525 SKUs)</button>
         <button class="abtn cbtn" data-api="agro" type="button">🌾 CampoIA (+1.514 SKUs)</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -522,7 +522,7 @@
 
         <div class="api-ep-box">
           <div class="api-ep-head">
-            <strong>🏗️ ObraIA · Índice Construcción</strong>
+            <strong>🏗️ ConstruyoIA · Índice Construcción</strong>
             <span class="tag" id="apiObraStatus">2.525 SKUs · 24 rubros</span>
           </div>
           <div class="api-ep-url mono">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api</div>
@@ -788,8 +788,8 @@
       Enviá entre <strong>15 y 25 primeros contactos por día</strong> (en 2 tandas: mañana y tarde). NUNCA mandes links en el primer mensaje ni textos largos: entrá siempre con el <em>gancho gratuito</em> y pedí permiso ("¿Te paso el link?"). Si alguien dice que no, tocalo como <strong>🚫 No contactar</strong> y el sistema nunca más lo trae.
     </div>
     <div class="speech-block">
-      <strong>🏗️ ObraIA · ex ConstructorIA (Arquitectos · Constructoras · MMO · Corralones Sponsor)</strong>
-      <em>Cliente:</em> "Tenemos el Índice ObraIA gratuito con +2.525 materiales en 24 rubros, costo m² tipo Cifras y escala UOCRA al día. Entrás sin tarjeta 5 días gratis para armar cómputos y presupuestos PDF con tu logo."<br>
+      <strong>🏗️ ConstruyoIA (Arquitectos · Constructoras · MMO · Corralones Sponsor)</strong>
+      <em>Cliente:</em> "Tenemos el Índice ConstruyoIA gratuito con +2.525 materiales en 24 rubros, costo m² tipo Cifras y escala UOCRA al día. Entrás sin tarjeta 5 días gratis para armar cómputos y presupuestos PDF con tu logo."<br>
       <em>Sponsor Corralón:</em> "Sumamos 1 corralón referente por ciudad para que arquitectos y obras locales vean tus precios y contacto directo dentro de la app."
     </div>
     <div class="speech-block">
@@ -840,7 +840,7 @@
     { name: 'FiscoIA Argentina 🇦🇷', desc: 'Contadores · ARCA · IVA Digital', icon: 'https://labstudiopna.github.io/FiscoIA/icon-192.png', web: 'https://fiscoia.com.ar/', app: 'https://fiscoia.com.ar/agente-contador.html' },
     { name: 'MiPropIA', desc: 'Inmobiliarias · Tasación & CRM', icon: 'https://labstudiopna.github.io/MiPropIA/icon-192.png', web: 'https://labstudiopna.github.io/MiPropIA/', app: 'https://labstudiopna.github.io/MiPropIA/agente-inmobiliario.html' },
     { name: 'CampoIA', desc: 'Agro · +1.514 Insumos & API 24/7', icon: 'https://labstudiopna.github.io/CampoIA/icon-192.png', web: 'https://labstudiopna.github.io/CampoIA/', app: 'https://labstudiopna.github.io/CampoIA/agente-campo.html' },
-    { name: 'ObraIA (ex ConstructorIA)', desc: 'Obra · +2.525 SKUs & API 24/7', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', web: 'https://labstudiopna.github.io/ConstructorIA/', app: 'https://labstudiopna.github.io/ConstructorIA/agente-constructor.html' },
+    { name: 'ConstruyoIA', desc: 'Obra · +2.525 SKUs & API 24/7', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', web: 'https://labstudiopna.github.io/ConstructorIA/', app: 'https://labstudiopna.github.io/ConstructorIA/agente-constructor.html' },
     { name: 'FarmaIA', desc: 'Farmacias · Alertas ANMAT', icon: 'https://labstudiopna.github.io/FarmaIA/icon-192.png', web: 'https://labstudiopna.github.io/FarmaIA/', app: 'https://labstudiopna.github.io/FarmaIA/agente-farmacia.html' },
     { name: 'BarIA', desc: 'Gastronomía · Costos & Menú', icon: 'https://labstudiopna.github.io/BarIA/icon-192.png', web: 'https://labstudiopna.github.io/BarIA/', app: 'https://labstudiopna.github.io/BarIA/agente-baria.html' },
     { name: 'JurIA', desc: 'Estudios Jurídicos · Escritos', icon: 'https://labstudiopna.github.io/JurIA/icon-192.png', web: 'https://labstudiopna.github.io/JurIA/', app: 'https://labstudiopna.github.io/JurIA/agente-juria.html' },
@@ -1585,16 +1585,16 @@
     }
   });
 
-  // 4. TELEMETRÍA APIS PÚBLICAS (ObraIA + CampoIA)
+  // 4. TELEMETRÍA APIS PÚBLICAS (ConstruyoIA + CampoIA)
   const API_ENDPOINTS = {
     obra: {
       id: 'obra',
-      label: 'ObraIA',
-      badge: '🏗️ ObraIA',
+      label: 'ConstruyoIA',
+      badge: '🏗️ ConstruyoIA',
       telemetryUrl: `${BASE}/constructoria-api?recurso=uso&key=LAB-OBRA-2027`,
       jsonUrl: `${BASE}/constructoria-api?recurso=materiales&app=TU-APP`,
       csvUrl: `${BASE}/constructoria-api?recurso=materiales&formato=csv&app=TU-APP`,
-      badgeHtml: `<a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener">Datos: ObraIA (LABStudio.pna) · CC BY 4.0</a>`
+      badgeHtml: `<a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener">Datos: ConstruyoIA (LABStudio.pna) · CC BY 4.0</a>`
     },
     agro: {
       id: 'agro',
