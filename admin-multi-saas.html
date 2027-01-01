@@ -112,19 +112,26 @@
   }
   .install-banner span{font-size:13.5px;color:#F7ECC4}
 
-  /* 4 Pestañas limpias */
+  /* 5 Pestañas limpias */
   .tabs{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px;
     padding:5px;border-radius:14px;background:rgba(20,33,21,.68);border:1px solid var(--border);
   }
   .tab{
     height:42px;border-radius:10px;border:1px solid transparent;background:transparent;
-    color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;
+    color:var(--muted);font-size:13.5px;font-weight:700;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;transition:.14s;
+    padding:0 6px;
   }
   .tab:hover{color:var(--text)}
   .tab.active{background:var(--green-btn);border-color:var(--green);color:#fff}
   .badge-pill{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold);color:#0A110B;font-size:11px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .api-ep-box{padding:12px;border-radius:12px;background:rgba(10,17,11,.78);border:1px solid var(--border);margin-bottom:10px}
+  .api-ep-box:last-child{margin-bottom:0}
+  .api-ep-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .api-ep-url{font-size:11.5px;color:#A7BBA0;word-break:break-all;background:rgba(255,255,255,.04);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.06);margin-bottom:8px}
+  .api-cons-row{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .api-cons-row:last-child{border-bottom:0}
 
   /* KPIs & Cards */
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -250,6 +257,7 @@
   @media(max-width:560px){
     .wrap{padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
     .tabs{grid-template-columns:repeat(2,1fr);gap:5px}
+    .tabs .tab:last-child:nth-child(odd){grid-column:1 / -1}
     .tab{height:44px;font-size:13px}
     .form-2{grid-template-columns:1fr}
     .kpis{gap:8px}
@@ -277,7 +285,7 @@
   <div class="login-card">
     <img class="login-logo" src="./android-chrome-192x192.png" alt="LABStudio">
     <h1>LABStudio<em>.pna</em></h1>
-    <p>Todo en uno: Visitas, Clientes, Leads 24/7 y tus 10 SaaS</p>
+    <p>Todo en uno: Visitas, Clientes, Leads, APIs 24/7 y tus SaaS</p>
     <form id="loginForm">
       <input id="inKey" type="password" placeholder="Tu clave maestra" required autocomplete="current-password">
       <label class="check-row">
@@ -318,11 +326,12 @@
     </div>
   </div>
 
-  <!-- 4 Pestañas simples -->
+  <!-- 5 Pestañas simples -->
   <nav class="tabs">
     <button class="tab active" data-tab="visitas" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="currentColor" fill-opacity="0.14"/><line x1="8" y1="17" x2="8" y2="12"/><line x1="12" y1="17" x2="12" y2="8"/><line x1="16" y1="17" x2="16" y2="14"/></svg><span>Visitas</span></button>
     <button class="tab" data-tab="clientes" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4" fill="currentColor" fill-opacity="0.14"/></svg><span>Clientes</span></button>
     <button class="tab" data-tab="leads" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>Leads</span> <span id="leadsBadge" class="badge-pill hidden">0</span></button>
+    <button class="tab" data-tab="apis" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M4 12h4l3-7 4 14 3-7h2" fill="currentColor" fill-opacity="0.12"/></svg><span>APIs</span> <span id="apisBadge" class="badge-pill hidden">0</span></button>
     <button class="tab" data-tab="apps" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.12"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.12"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/></svg><span>Mis Apps</span></button>
   </nav>
 
@@ -476,11 +485,105 @@
     </div>
   </section>
 
-  <!-- 4. MIS 10 APPS -->
+  <!-- 4. TELEMETRÍA APIS PÚBLICAS (OBRAIA + CAMPOIA) -->
+  <section id="tab-apis" class="hidden">
+    <div class="cli-bar">
+      <div class="countries">
+        <button class="abtn cbtn active" data-api="all" type="button">⚡ Todas (2 APIs)</button>
+        <button class="abtn cbtn" data-api="obra" type="button">🏗️ ObraIA (+2.525 SKUs)</button>
+        <button class="abtn cbtn" data-api="agro" type="button">🌾 CampoIA (+1.514 SKUs)</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btnRefreshApis" class="btn btn-g btn-sm" type="button">↻ Actualizar telemetría</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>Total Llamadas</small><strong id="apiKpiTotal">—</strong></div>
+      <div class="kpi"><small>Llamadas Externas</small><strong id="apiKpiExt" style="color:var(--gold)">—</strong></div>
+      <div class="kpi"><small>Hoy (UTC/ARG)</small><strong id="apiKpiHoy" style="color:var(--green)">—</strong></div>
+      <div class="kpi"><small id="apiKpiConsLbl">Consumidores Únicos</small><strong id="apiKpiCons">—</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>🕵️ Quién usa tus APIs (Top Consumidores)</span>
+          <span class="muted" id="apiUpdatedTxt">Cargando...</span>
+        </h2>
+        <div id="apiConsumersList"><p class="muted">Cargando telemetría en vivo...</p></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📡 APIs Referentes 24/7 · CC BY 4.0</span>
+          <span class="tag">CORS Abierto</span>
+        </h2>
+
+        <div class="api-ep-box">
+          <div class="api-ep-head">
+            <strong>🏗️ ObraIA · Índice Construcción</strong>
+            <span class="tag" id="apiObraStatus">2.525 SKUs · 24 rubros</span>
+          </div>
+          <div class="api-ep-url mono">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-g" type="button" data-copy-api="obra-json">Copiar JSON</button>
+            <button class="btn btn-sm" type="button" data-copy-api="obra-csv">Copiar CSV</button>
+            <button class="btn btn-sm btn-gold" type="button" data-copy-api="obra-badge">Badge CC BY 4.0</button>
+            <a class="btn btn-sm" href="https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=resumen" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
+        </div>
+
+        <div class="api-ep-box">
+          <div class="api-ep-head">
+            <strong>🌾 CampoIA · Súper Agro API</strong>
+            <span class="tag" id="apiAgroStatus">1.514 SKUs · 17 rubros</span>
+          </div>
+          <div class="api-ep-url mono">https://vps-6064485-x.dattaweb.com/webhook/campoia-api</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-g" type="button" data-copy-api="agro-json">Copiar JSON</button>
+            <button class="btn btn-sm" type="button" data-copy-api="agro-csv">Copiar CSV</button>
+            <button class="btn btn-sm btn-gold" type="button" data-copy-api="agro-badge">Badge CC BY 4.0</button>
+            <a class="btn btn-sm" href="https://vps-6064485-x.dattaweb.com/webhook/campoia-api?recurso=resumen" target="_blank" rel="noopener">Abrir ↗</a>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="muted" style="margin-bottom:6px;font-weight:700;color:#CBD5C3">Recursos & Formatos consultados</div>
+          <div id="apiBreakdown" style="display:flex;gap:6px;flex-wrap:wrap"><span class="muted">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>🔍 Últimos Accesos Externos (Auditoría de Atribución)</span>
+        <span class="muted">Detecta portales, apps y planillas que consumen tus datos</span>
+      </h2>
+      <div class="twrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha (ARG)</th>
+              <th>API</th>
+              <th>Consumidor / App</th>
+              <th>Recurso / Consulta</th>
+              <th>Origen / IP / Agente</th>
+            </tr>
+          </thead>
+          <tbody id="apiExternalTbody">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted)">Cargando accesos externos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MIS APPS -->
   <section id="tab-apps" class="hidden">
     <div class="card">
       <h2>
-        <span>Mis 10 SaaS</span>
+        <span>Mis SaaS</span>
         <a class="btn btn-sm" href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Catálogo ↗</a>
       </h2>
       <div class="apps-grid" id="appsGrid"></div>
@@ -685,13 +788,13 @@
       Enviá entre <strong>15 y 25 primeros contactos por día</strong> (en 2 tandas: mañana y tarde). NUNCA mandes links en el primer mensaje ni textos largos: entrá siempre con el <em>gancho gratuito</em> y pedí permiso ("¿Te paso el link?"). Si alguien dice que no, tocalo como <strong>🚫 No contactar</strong> y el sistema nunca más lo trae.
     </div>
     <div class="speech-block">
-      <strong>🏗️ ConstructorIA (Arquitectos · Constructoras · MMO · Corralones Sponsor)</strong>
-      <em>Cliente:</em> "Tenemos el Índice ConstructorIA gratuito con +2.211 materiales, costo m² tipo Cifras y escala UOCRA al día. Entrás sin tarjeta 5 días gratis para armar cómputos y presupuestos PDF con tu logo."<br>
+      <strong>🏗️ ObraIA · ex ConstructorIA (Arquitectos · Constructoras · MMO · Corralones Sponsor)</strong>
+      <em>Cliente:</em> "Tenemos el Índice ObraIA gratuito con +2.525 materiales en 24 rubros, costo m² tipo Cifras y escala UOCRA al día. Entrás sin tarjeta 5 días gratis para armar cómputos y presupuestos PDF con tu logo."<br>
       <em>Sponsor Corralón:</em> "Sumamos 1 corralón referente por ciudad para que arquitectos y obras locales vean tus precios y contacto directo dentro de la app."
     </div>
     <div class="speech-block">
       <strong>🌾 CampoIA (Productores · Agrónomos · Contratistas · Agronomías Sponsor)</strong>
-      <em>Cliente:</em> "Tenés mapa satelital Sentinel-2 (NDVI/NDMI) gratis, Pizarra BCR, +1.017 agroinsumos, FACMA y Margen Bruto desde el celu (5 días gratis sin tarjeta)."<br>
+      <em>Cliente:</em> "Tenés mapa satelital Sentinel-2 (NDVI/NDMI) gratis, Pizarra BCR, +1.514 agroinsumos en 17 rubros, FACMA y Margen Bruto desde el celu (5 días gratis sin tarjeta)."<br>
       <em>Sponsor Agronomía/Concesionario:</em> "Presencia exclusiva en tu zona frente a productores y contratistas que consultan insumos y márgenes todos los días."
     </div>
     <div class="speech-block">
@@ -736,8 +839,8 @@
     { name: 'FiscoIA España 🇪🇸', desc: 'Asesorías · AEAT · VeriFactu', icon: 'https://labstudiopna.github.io/FiscoIA-ES/icon-192.png', web: 'https://labstudiopna.github.io/FiscoIA-ES/', app: 'https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html' },
     { name: 'FiscoIA Argentina 🇦🇷', desc: 'Contadores · ARCA · IVA Digital', icon: 'https://labstudiopna.github.io/FiscoIA/icon-192.png', web: 'https://fiscoia.com.ar/', app: 'https://fiscoia.com.ar/agente-contador.html' },
     { name: 'MiPropIA', desc: 'Inmobiliarias · Tasación & CRM', icon: 'https://labstudiopna.github.io/MiPropIA/icon-192.png', web: 'https://labstudiopna.github.io/MiPropIA/', app: 'https://labstudiopna.github.io/MiPropIA/agente-inmobiliario.html' },
-    { name: 'CampoIA', desc: 'Agro · Satelital & Márgenes', icon: 'https://labstudiopna.github.io/CampoIA/icon-192.png', web: 'https://labstudiopna.github.io/CampoIA/', app: 'https://labstudiopna.github.io/CampoIA/agente-campo.html' },
-    { name: 'ConstructorIA', desc: 'Obra · Cómputos & Índice', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', web: 'https://labstudiopna.github.io/ConstructorIA/', app: 'https://labstudiopna.github.io/ConstructorIA/agente-constructor.html' },
+    { name: 'CampoIA', desc: 'Agro · +1.514 Insumos & API 24/7', icon: 'https://labstudiopna.github.io/CampoIA/icon-192.png', web: 'https://labstudiopna.github.io/CampoIA/', app: 'https://labstudiopna.github.io/CampoIA/agente-campo.html' },
+    { name: 'ObraIA (ex ConstructorIA)', desc: 'Obra · +2.525 SKUs & API 24/7', icon: 'https://labstudiopna.github.io/ConstructorIA/icon-192.png', web: 'https://labstudiopna.github.io/ConstructorIA/', app: 'https://labstudiopna.github.io/ConstructorIA/agente-constructor.html' },
     { name: 'FarmaIA', desc: 'Farmacias · Alertas ANMAT', icon: 'https://labstudiopna.github.io/FarmaIA/icon-192.png', web: 'https://labstudiopna.github.io/FarmaIA/', app: 'https://labstudiopna.github.io/FarmaIA/agente-farmacia.html' },
     { name: 'BarIA', desc: 'Gastronomía · Costos & Menú', icon: 'https://labstudiopna.github.io/BarIA/icon-192.png', web: 'https://labstudiopna.github.io/BarIA/', app: 'https://labstudiopna.github.io/BarIA/agente-baria.html' },
     { name: 'JurIA', desc: 'Estudios Jurídicos · Escritos', icon: 'https://labstudiopna.github.io/JurIA/icon-192.png', web: 'https://labstudiopna.github.io/JurIA/', app: 'https://labstudiopna.github.io/JurIA/agente-juria.html' },
@@ -1482,18 +1585,208 @@
     }
   });
 
+  // 4. TELEMETRÍA APIS PÚBLICAS (ObraIA + CampoIA)
+  const API_ENDPOINTS = {
+    obra: {
+      id: 'obra',
+      label: 'ObraIA',
+      badge: '🏗️ ObraIA',
+      telemetryUrl: `${BASE}/constructoria-api?recurso=uso&key=LAB-OBRA-2027`,
+      jsonUrl: `${BASE}/constructoria-api?recurso=materiales&app=TU-APP`,
+      csvUrl: `${BASE}/constructoria-api?recurso=materiales&formato=csv&app=TU-APP`,
+      badgeHtml: `<a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener">Datos: ObraIA (LABStudio.pna) · CC BY 4.0</a>`
+    },
+    agro: {
+      id: 'agro',
+      label: 'CampoIA',
+      badge: '🌾 CampoIA',
+      telemetryUrl: `${BASE}/campoia-api?recurso=uso&key=LAB-AGRO-2027`,
+      jsonUrl: `${BASE}/campoia-api?recurso=insumos&app=TU-APP`,
+      csvUrl: `${BASE}/campoia-api?recurso=insumos&formato=csv&app=TU-APP`,
+      badgeHtml: `<a href="https://labstudiopna.github.io/CampoIA/" target="_blank" rel="noopener">Datos: CampoIA Agro API (LABStudio.pna) · CC BY 4.0</a>`
+    }
+  };
+
+  let activeApiScope = 'all';
+  let apisLoaded = false;
+  let apiData = { obra: null, agro: null };
+
+  function fmtArTime(iso) {
+    if (!iso) return '—';
+    try {
+      return new Date(iso).toLocaleString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+    } catch (_) {
+      return String(iso).slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function safeHref(url) {
+    const u = String(url || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+
+  async function loadApis(silent = false) {
+    try {
+      const [rObra, rAgro] = await Promise.all([
+        fetch(API_ENDPOINTS.obra.telemetryUrl, { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+        fetch(API_ENDPOINTS.agro.telemetryUrl, { cache: 'no-store' }).then(r => r.json()).catch(() => null)
+      ]);
+      apiData.obra = (rObra && rObra.ok) ? rObra : null;
+      apiData.agro = (rAgro && rAgro.ok) ? rAgro : null;
+      apisLoaded = true;
+
+      const totalExt = (apiData.obra?.resumen?.llamadas_externas || 0) + (apiData.agro?.resumen?.llamadas_externas || 0);
+      const badge = $('apisBadge');
+      if (badge) {
+        badge.textContent = totalExt > 99 ? '99+' : String(totalExt);
+        badge.classList.toggle('hidden', totalExt <= 0);
+      }
+
+      if ($('apiObraStatus')) {
+        $('apiObraStatus').textContent = apiData.obra ? `Online · ${apiData.obra.resumen?.total_llamadas || 0} calls` : 'Sin respuesta';
+      }
+      if ($('apiAgroStatus')) {
+        $('apiAgroStatus').textContent = apiData.agro ? `Online · ${apiData.agro.resumen?.total_llamadas || 0} calls` : 'Sin respuesta';
+      }
+
+      renderApis();
+      if (!silent) toast('Telemetría de APIs actualizada');
+    } catch (e) {
+      if (!silent) toast('Error cargando APIs: ' + e.message, 'err');
+    }
+  }
+
+  function renderApis() {
+    const scopes = activeApiScope === 'all' ? ['obra', 'agro'] : [activeApiScope];
+    let total = 0, ext = 0, hoy = 0, cons = 0, proKeys = 0;
+    const consumers = [];
+    const externals = [];
+    const breakdownRec = {};
+    const breakdownFmt = {};
+    let latestIso = '';
+
+    scopes.forEach(key => {
+      const d = apiData[key];
+      if (!d) return;
+      const r = d.resumen || {};
+      total += Number(r.total_llamadas || 0);
+      ext += Number(r.llamadas_externas || 0);
+      hoy += Number(r.llamadas_hoy || 0);
+      cons += Number(r.consumidores_unicos || 0);
+      proKeys += Number(r.llamadas_api_key_pro || 0);
+      if (d.actualizado && d.actualizado > latestIso) latestIso = d.actualizado;
+
+      Object.entries(d.por_recurso || {}).forEach(([k, v]) => { breakdownRec[k] = (breakdownRec[k] || 0) + Number(v || 0); });
+      Object.entries(d.por_formato || {}).forEach(([k, v]) => { breakdownFmt[k] = (breakdownFmt[k] || 0) + Number(v || 0); });
+
+      (d.top_consumidores || []).forEach(c => consumers.push({ ...c, _api: key, _apiLabel: API_ENDPOINTS[key].badge }));
+      (d.ultimos_accesos_externos || []).forEach(x => externals.push({ ...x, _api: key, _apiLabel: API_ENDPOINTS[key].badge }));
+    });
+
+    $('apiKpiTotal').textContent = total.toLocaleString('es-AR');
+    $('apiKpiExt').textContent = ext.toLocaleString('es-AR');
+    $('apiKpiHoy').textContent = hoy.toLocaleString('es-AR');
+    $('apiKpiCons').textContent = cons.toLocaleString('es-AR');
+    $('apiKpiConsLbl').textContent = (activeApiScope === 'agro' && proKeys > 0)
+      ? `Consumidores (${proKeys} Pro Key)`
+      : 'Consumidores Únicos';
+    $('apiUpdatedTxt').textContent = latestIso ? `Actualizado ${fmtArTime(latestIso)} ARG` : 'Esperando datos';
+
+    consumers.sort((a, b) => (b.calls || 0) - (a.calls || 0));
+    $('apiConsumersList').innerHTML = consumers.length ? consumers.slice(0, 20).map(c => {
+      const recTags = Object.entries(c.recursos || {}).map(([rk, rv]) => `${esc(rk)} (${rv})`).join(' · ');
+      const refHref = safeHref(c.lastReferer || c.lastOrigin);
+      return `<div class="api-cons-row">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">
+            <strong>${esc(c.consumidor || 'Desconocido')}</strong>
+            <span class="tag ${c._api === 'agro' ? '' : 'tag-gold'}">${c._apiLabel}</span>
+            ${c.external ? '<span class="tag tag-blue">EXTERNO</span>' : '<span class="tag">PROPIO</span>'}
+            ${c.proKey ? '<span class="tag tag-gold">PRO KEY</span>' : ''}
+          </div>
+          <div class="muted" style="font-size:12px">
+            ${recTags ? `Recursos: ${recTags} · ` : ''}Último: ${esc(fmtArTime(c.lastSeen))} ARG
+            ${c.lastUa ? ` · ${esc(String(c.lastUa).slice(0, 48))}` : ''}
+            ${refHref ? ` · <a href="${esc(refHref)}" target="_blank" rel="noopener" style="color:var(--gold)">Ver sitio ↗</a>` : ''}
+          </div>
+        </div>
+        <div class="mono" style="text-align:right">
+          <strong style="font-size:18px;color:#FBF8F0">${Number(c.calls || 0).toLocaleString('es-AR')}</strong>
+          <div class="muted" style="font-size:11px">llamadas</div>
+        </div>
+      </div>`;
+    }).join('') : '<p class="muted">Todavía no se registraron llamadas para esta selección.</p>';
+
+    const pills = [
+      ...Object.entries(breakdownRec).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="tag">${esc(k)}: ${v}</span>`),
+      ...Object.entries(breakdownFmt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="tag tag-gold">${esc(k.toUpperCase())}: ${v}</span>`)
+    ];
+    $('apiBreakdown').innerHTML = pills.length ? pills.join('') : '<span class="muted">Sin consultas todavía</span>';
+
+    externals.sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || '')));
+    $('apiExternalTbody').innerHTML = externals.length ? externals.slice(0, 40).map(x => {
+      const linkUrl = safeHref(x.referer || x.origin);
+      const queryInfo = [x.recurso, x.formato ? x.formato.toUpperCase() : '', x.provincia || '', x.q ? `q="${x.q}"` : ''].filter(Boolean).join(' · ');
+      const originInfo = [x.origin || x.referer || '', x.ip || '', x.ua ? String(x.ua).slice(0, 36) : ''].filter(Boolean).join(' · ');
+      return `<tr>
+        <td class="mono">${esc(fmtArTime(x.ts))}</td>
+        <td><span class="tag ${x._api === 'agro' ? '' : 'tag-gold'}">${x._apiLabel}</span></td>
+        <td>
+          <strong>${esc(x.consumidor || 'Anónimo')}</strong>
+          ${x.app ? `<span class="tag tag-blue" style="margin-left:4px">?app=${esc(x.app)}</span>` : ''}
+          ${linkUrl ? ` <a href="${esc(linkUrl)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">↗</a>` : ''}
+        </td>
+        <td class="mono">${esc(queryInfo || '—')}</td>
+        <td class="url-cell" title="${esc(originInfo)}">${esc(originInfo || '—')}</td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Sin accesos externos registrados todavía.</td></tr>';
+  }
+
+  document.querySelectorAll('.abtn[data-api]').forEach(b => b.addEventListener('click', () => {
+    activeApiScope = b.dataset.api;
+    document.querySelectorAll('.abtn[data-api]').forEach(x => x.classList.toggle('active', x === b));
+    renderApis();
+  }));
+
+  $('btnRefreshApis').addEventListener('click', () => loadApis(false));
+
+  document.querySelectorAll('[data-copy-api]').forEach(btn => btn.addEventListener('click', async () => {
+    const code = btn.dataset.copyApi;
+    const map = {
+      'obra-json': API_ENDPOINTS.obra.jsonUrl,
+      'obra-csv': API_ENDPOINTS.obra.csvUrl,
+      'obra-badge': API_ENDPOINTS.obra.badgeHtml,
+      'agro-json': API_ENDPOINTS.agro.jsonUrl,
+      'agro-csv': API_ENDPOINTS.agro.csvUrl,
+      'agro-badge': API_ENDPOINTS.agro.badgeHtml
+    };
+    const txt = map[code];
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast('Copiado al portapapeles');
+    } catch (_) {
+      prompt('Copiá este texto:', txt);
+    }
+  }));
+
   // Navegación
+  const ALL_TABS = ['visitas', 'clientes', 'leads', 'apis', 'apps'];
   document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
     activeTab = b.dataset.tab;
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-    ['visitas', 'clientes', 'leads', 'apps'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
+    ALL_TABS.forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
     if (activeTab === 'clientes' && usersLoadedFor !== activeCountry) loadClientes(true);
     if (activeTab === 'leads' && !leadsLoaded) loadLeads(false);
+    if (activeTab === 'apis' && !apisLoaded) loadApis(true);
   }));
 
-  document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.cbtn[data-c]').forEach(b => b.addEventListener('click', () => {
     activeCountry = b.dataset.c;
-    document.querySelectorAll('.cbtn').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.cbtn[data-c]').forEach(x => x.classList.toggle('active', x === b));
     loadClientes(true);
   }));
 
@@ -1508,6 +1801,7 @@
     loadVisitas(false).catch(e => toast(e.message, 'err'));
     if (activeTab === 'clientes') loadClientes(false);
     if (activeTab === 'leads') loadLeads(false);
+    if (activeTab === 'apis') loadApis(false);
   });
 
   $('btnLock').addEventListener('click', () => {
@@ -1517,6 +1811,7 @@
     masterKey = '';
     usersLoadedFor = '';
     leadsLoaded = false;
+    apisLoaded = false;
     $('inKey').value = '';
     $('appView').classList.add('hidden');
     $('loginView').classList.remove('hidden');
@@ -1524,12 +1819,13 @@
   });
 
   function selectTab(tabName) {
-    if (!['visitas', 'clientes', 'leads', 'apps'].includes(tabName)) return;
+    if (!ALL_TABS.includes(tabName)) return;
     activeTab = tabName;
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === tabName));
-    ['visitas', 'clientes', 'leads', 'apps'].forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
+    ALL_TABS.forEach(id => $('tab-' + id).classList.toggle('hidden', id !== activeTab));
     if (activeTab === 'clientes' && usersLoadedFor !== activeCountry) loadClientes(true);
     if (activeTab === 'leads' && !leadsLoaded) loadLeads(false);
+    if (activeTab === 'apis' && !apisLoaded) loadApis(true);
   }
 
   async function enter(key, remember) {
@@ -1542,6 +1838,7 @@
     const reqTab = new URLSearchParams(location.search).get('tab');
     if (reqTab) selectTab(reqTab);
     else loadLeads(true).catch(() => {});
+    loadApis(true).catch(() => {});
     clearInterval(autoTimer);
     autoTimer = setInterval(() => loadVisitas(true).catch(() => {}), 60000);
   }
