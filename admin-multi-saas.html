@@ -710,7 +710,7 @@
         <label>Cantidad máxima con WhatsApp verificado (1–30)</label>
         <input id="slLimite" type="number" value="10" min="1" max="30">
       </div>
-      <p class="muted" style="margin-bottom:12px">Fuente 100% gratuita (OpenStreetMap + enriquecimiento web público) + redacción IA Claude. Puede demorar 15–45 segundos.</p>
+      <p class="muted" style="margin-bottom:12px">Fuente 100% gratuita (OpenStreetMap + enriquecimiento web público) + redacción IA. Puede demorar 15–45 segundos.</p>
       <button id="btnSubmitSearchLead" class="btn btn-g btn-full" type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg><span>Iniciar Prospección</span></button>
     </form>
   </div>
@@ -771,7 +771,7 @@
         <label>Notas / Contexto para la IA</label>
         <input id="nlNotas" type="text" placeholder="Ej: Lo vi en Instagram, vende aberturas y cemento">
       </div>
-      <button id="btnSubmitNewLead" class="btn btn-g btn-full" type="submit">✨ Guardar y Redactar con Claude</button>
+      <button id="btnSubmitNewLead" class="btn btn-g btn-full" type="submit">✨ Guardar y Redactar con IA</button>
     </form>
   </div>
 </div>
@@ -1496,7 +1496,7 @@
         btn.textContent = '⏳...';
         const res = await apiLeads('POST', { accion: 'regenerar_ia', leadKey });
         if (res.lead && msgEl) msgEl.value = res.lead[msgField] || res.lead.mensajeInicial || msgText;
-        toast('Mensajes reescritos con Claude Haiku');
+        toast('Mensajes reescritos con IA');
         btn.textContent = orig;
       }
     } catch (e) {
