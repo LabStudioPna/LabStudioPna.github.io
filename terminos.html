@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos y Privacidad · LABStudio.pna</title>
+  <meta name="description" content="Términos y Condiciones y Política de Privacidad de LABStudio.pna — Agencia digital en Paraná, Entre Ríos, Argentina." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0C12;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --text: #F4F5F7;
+      --text-muted: #9BA3B4;
+      --violet: #8B5CF6;
+      --coral: #FF6B4A;
+      --grad: linear-gradient(135deg, #8B5CF6 0%, #FF6B4A 100%);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 18px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: inline-block;
+    }
+
+    .logo .thin {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .back-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      border-color: var(--coral);
+    }
+
+    main {
+      flex: 1;
+      padding: 72px 0 96px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .tabs a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .tabs a:hover {
+      border-color: var(--violet);
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .doc-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 28px;
+    }
+
+    .doc-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .doc-section h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin: 24px 0 8px;
+    }
+
+    .doc-section p,
+    .doc-section li {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .doc-section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .doc-section a {
+      color: var(--coral);
+      text-decoration: none;
+    }
+
+    .doc-section a:hover {
+      text-decoration: underline;
+    }
+
+    .updated {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-fine {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 48px 0 64px; }
+      .doc-section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="dot" aria-hidden="true"></span>LAB<span class="thin">Studio.pna</span></a>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <p class="eyebrow">Marco Legal</p>
+    <h1>Términos, Condiciones y Privacidad</h1>
+    <p class="lead">Transparencia sobre el uso de nuestro sitio web, nuestros servicios digitales y el tratamiento de datos personales en LABStudio.pna.</p>
+
+    <div class="tabs">
+      <a href="#terminos">01. Términos y Condiciones</a>
+      <a href="#privacidad">02. Política de Privacidad</a>
+    </div>
+
+    <section id="terminos" class="doc-section">
+      <h2>01. Términos y Condiciones</h2>
+
+      <h3>1. Aceptación de los términos</h3>
+      <p>Al acceder y navegar en <strong>labstudiopna.github.io</strong>, o al contratar cualquiera de los servicios ofrecidos por <strong>LABStudio.pna</strong> (desarrollo web, aplicaciones SaaS, automatización con inteligencia artificial, producción audiovisual y vuelos con drone), aceptás estos Términos y Condiciones.</p>
+
+      <h3>2. Servicios y presupuestos</h3>
+      <p>Los proyectos se definen mediante una propuesta o presupuesto específico acordado entre LABStudio.pna y el cliente, donde se detallan alcance, plazos de entrega, inversión y condiciones de pago. Cualquier funcionalidad adicional fuera del alcance pactado se presupuestará por separado.</p>
+
+      <h3>3. Propiedad intelectual</h3>
+      <p>El contenido propio de este sitio web (marca, textos, diseños, gráficos y código) pertenece a LABStudio.pna. En los proyectos contratados, una vez cancelado el pago total acordado, se ceden al cliente los derechos de uso sobre el producto final entregado, salvo librerías de código abierto o componentes propios reutilizables de la agencia.</p>
+
+      <h3>4. Vuelos con drone y producción audiovisual</h3>
+      <p>Las operaciones aéreas se realizan en cumplimiento de las normativas vigentes de seguridad y privacidad en la República Argentina, y están sujetas a condiciones climáticas y permisos de vuelo aplicables.</p>
+
+      <h3>5. Limitación de responsabilidad</h3>
+      <p>LABStudio.pna no se responsabiliza por interrupciones de servicios de terceros (proveedores de hosting, APIs externas, pasarelas de pago o plataformas de redes sociales), ni por daños indirectos derivados del uso o la imposibilidad de uso de este sitio web.</p>
+
+      <h3>6. Legislación aplicable</h3>
+      <p>Estos términos se rigen por las leyes de la República Argentina. Cualquier controversia se someterá a los tribunales competentes de la ciudad de Paraná, Entre Ríos.</p>
+    </section>
+
+    <section id="privacidad" class="doc-section">
+      <h2>02. Política de Privacidad</h2>
+
+      <h3>1. Datos que recopilamos</h3>
+      <p>Este sitio web no utiliza formularios intrusivos ni vende datos personales. Únicamente tratamos la información que decidís enviarnos de forma voluntaria al contactarnos por WhatsApp, correo electrónico o redes sociales (como nombre, teléfono, email y detalles de tu consulta).</p>
+
+      <h3>2. Finalidad del uso de los datos</h3>
+      <p>Utilizamos los datos proporcionados exclusivamente para:</p>
+      <ul>
+        <li>Responder tus consultas y elaborar presupuestos a medida.</li>
+        <li>Coordinar y ejecutar los proyectos contratados.</li>
+        <li>Brindar soporte técnico y seguimiento comercial relacionado con tus servicios.</li>
+      </ul>
+
+      <h3>3. Servicios de terceros</h3>
+      <p>Nuestro sitio puede incluir enlaces a plataformas externas como WhatsApp, Instagram, correo electrónico o servicios de generación de códigos QR. Cada una de estas plataformas opera bajo sus propias políticas de privacidad.</p>
+
+      <h3>4. Protección de datos (Ley 25.326)</h3>
+      <p>De conformidad con la Ley N.º 25.326 de Protección de Datos Personales de la República Argentina, podés solicitar el acceso, rectificación, actualización o eliminación de tus datos personales en cualquier momento.</p>
+
+      <h3>5. Contacto</h3>
+      <p>Para cualquier consulta sobre estos Términos y Condiciones o nuestra Política de Privacidad, escribinos a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a> o por WhatsApp al <a href="https://wa.me/5493425387578" target="_blank" rel="noopener">+54 9 342 538-7578</a>.</p>
+
+      <p class="updated">Última actualización: Enero 2027 · LABStudio.pna · Paraná, Entre Ríos, Argentina.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a href="index.html" class="logo"><span class="dot" aria-hidden="true"></span>LAB<span class="thin">Studio.pna</span></a>
+    <p class="footer-fine">© <span id="year"></span> LABStudio.pna · Paraná, Entre Ríos</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
